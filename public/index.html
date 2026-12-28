@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>灵感雷达 · 游戏广告策划台</title>
+<meta name="referrer" content="no-referrer"><link rel="stylesheet" href="style.css"><link rel="icon" href="mark.svg"></head>
+<body>
+<header><div class="wrap"><a class="logo" href="#home"><img src="mark.svg" width="36" height="36">游戏广告策划台</a><nav>
+<a href="#home">灵感雷达</a><a href="#ads">竞品调研</a><a href="#script">脚本分镜</a><a href="#video">视频拆解</a><a href="#metrics">投放复盘</a><a href="#library">工具库</a>
+</nav></div></header>
+<main class="wrap">
+<section id="home">
+<div class="hero"><div><div class="eyebrow"><i></i> TREND RADAR</div><h1>今天，从哪个热点开始？</h1><p>浏览平台热榜，挑一个灵感，写成你的游戏广告。</p></div><img src="radar.svg" alt=""></div>
+<div class="split">
+<article><div class="line"><h2>平台热榜</h2><small id="stamp"></small></div>
+<div class="line filters"><div class="switch" id="platforms"></div><input id="keyword" type="search" placeholder="搜索当前热榜" aria-label="搜索当前热榜"></div>
+<div id="topics"></div>
+<small>来源 · NewsNow 公开话题，每 4 小时尝试更新。排名仅代表平台热度。</small></article>
+<aside><article class="idea"><div class="line"><h2>创意草稿</h2><span class="tag">模板生成</span></div>
+<p>选用热榜话题，或直接写下你的点子。</p>
+<label>灵感主题<textarea id="idea" rows="3" maxlength="160" placeholder="例如，只有一块木板，怎么跨过悬崖？"></textarea></label>
+<label>游戏品类<select id="genre"></select></label>
+<label>核心玩法或卖点<input id="feature" maxlength="90" placeholder="例如，合成工具，搭桥过关"></label>
+<button id="start" class="primary full">生成分镜草稿　→</button>
+</article><article class="short"><h3>常用入口</h3><a href="#ads">查看竞品投放样本 <b>↗</b></a><a href="#video">从视频提取关键帧 <b>↗</b></a><a href="#library">浏览 13 个开源与研究项目 <b>↗</b></a></article></aside>
+</div></section>
+<section id="ads" hidden><h1>竞品调研</h1><p>按产品或媒体筛选历史投放记录，也可以前往广告平台查看当前素材。</p>
+<article><div class="line"><h2>查找新广告</h2><a href="https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en" target="_blank" rel="noopener">TikTok 热门广告 ↗</a></div>
+<form id="meta" class="line"><input id="brand" placeholder="游戏名称或广告文案关键词" aria-label="搜索 Meta 广告" required maxlength="100"><button class="primary">在 Meta 广告库搜索 ↗</button></form></article>
+<article><div class="line"><h2>历史投放样本</h2><small>2026 年 8 月 · <span id="count"></span></small></div>
+<div class="line filters"><div class="switch" id="sources"></div><input type="search" id="filter" aria-label="查找产品或媒体" placeholder="查找产品或媒体"><select id="sort" aria-label="排序"><option value="3">曝光估值从高到低</option><option value="4">投放天数从高到低</option><option value="5">视频时长从短到长</option></select></div>
+<p>两平台的曝光估值口径不同，分开排序。详情页可能需要登录或订阅。</p><div class="table"><table><thead><tr><th>游戏</th><th>媒体</th><th>曝光估值</th><th>投放天数</th><th>时长</th><th>广告</th></tr></thead><tbody id="samples"></tbody></table></div>
+<p><a href="https://github.com/729374463c-code/slg-material-crawler" target="_blank" rel="noopener">数据出处 ↗</a>　<a href="LICENSE-samples.txt">MIT 许可</a></p></article></section>
+<section id="script" hidden><h1>脚本分镜</h1><p>按品类和时长生成三种开头，选好方向后可直接改稿。切换模板会重建草稿，请先下载要保留的修改。</p>
+<div class="split reverse"><article><h2>创意设定</h2><label>灵感主题<textarea rows="3" id="topic" maxlength="160"></textarea></label>
+<label>游戏名称<input id="game" placeholder="填写你的游戏名" maxlength="60"></label>
+<label>游戏品类<select id="category"></select></label>
+<label>核心玩法或卖点<input id="benefit" maxlength="90" placeholder="留空使用品类示例"></label>
+<label>视频时长<select id="duration"><option value="15">15 秒</option><option value="30">30 秒</option></select></label>
+<button class="primary full" id="generate">重新生成草稿</button></article>
+<article><div class="line"><h2>分镜草稿</h2><div class="switch" id="variants"></div></div><textarea id="draft" aria-label="分镜草稿" rows="18"></textarea>
+<div class="line"><small>仅供创意参考，请核对真实玩法及素材使用权。</small><button id="save">下载文本 ↓</button></div></article></div></section>
+<section id="video" hidden><h1>视频拆解</h1><p>视频仅在本机处理。建议选择浏览器支持的 MP4 或 WebM 文件。</p>
+<div class="split"><article><h2>画面预览</h2><input id="file" aria-label="选择本地视频" type="file" accept="video/*"><video id="player" controls playsinline preload="metadata"></video>
+<div class="line"><button id="frames" class="primary" disabled>提取关键帧</button><button id="capture" disabled>保存当前帧 ↓</button><small id="state" role="status"></small></div>
+<div id="gallery"></div></article>
+<article><h2>拆解笔记</h2><p>提取开场、前 3 秒、主体和结尾画面，点击缩略图保存。</p>
+<label>开场钩子<textarea id="hook" rows="3" placeholder="第一眼看到什么？什么冲突让人停留？"></textarea></label>
+<label>玩法与反馈<textarea id="body" rows="3" placeholder="做了什么操作？画面发生了什么变化？"></textarea></label>
+<label>结尾行动与下一轮测试<textarea id="end" rows="3" placeholder="如何引导下载？下个版本只改哪一点？"></textarea></label>
+<button id="notes" class="primary full">下载拆解笔记 ↓</button></article></div></section>
+<section id="metrics" hidden><h1>投放复盘</h1><p>录入同一市场、币种和归因周期的实际数据，比较各素材的点击率、安装转化率和单次安装成本。</p>
+<article><div class="line"><h2>素材对比</h2><button id="add">＋ 增加素材</button></div><div class="table"><table id="compare"><thead><tr><th>素材</th><th>曝光</th><th>点击</th><th>安装</th><th>消耗</th><th>CTR</th><th>CVR</th><th>CPI</th><th></th></tr></thead><tbody id="tests"></tbody></table></div><p id="summary" role="status"></p><button id="csv" class="primary">导出 CSV ↓</button><p>CTR = 点击 / 曝光　·　CVR = 安装 / 点击　·　CPI = 消耗 / 安装。未填写或分母为零时显示横线。</p></article></section>
+<section id="library" hidden><h1>工具库</h1><p>13 个上游项目按优先级排列。以下链接提供原项目文档与源码，完整服务需按各自说明配置。</p><div id="projects"></div></section>
+<footer>游戏广告策划台　/　输入内容和本地视频不上传。刷新页面前请下载需要保留的内容。</footer>
+</main><script src="app.js"></script></body></html>
+
