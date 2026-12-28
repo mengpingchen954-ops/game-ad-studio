@@ -11,7 +11,7 @@ function switcher(id,labels,cb){
  root.firstChild.click()
 }
 function route(){
- const tab=document.querySelector('section[id="'+(['ads','script','video','metrics','library','watch','tiktok','hooklab','plan','inspect','duo','report','timeline','global'].includes(location.hash.slice(1))?location.hash.slice(1):'home')+'"]');
+ const tab=document.querySelector('section[id="'+(['guide','ads','script','video','metrics','library','watch','tiktok','hooklab','plan','inspect','duo','report','timeline','global'].includes(location.hash.slice(1))?location.hash.slice(1):'home')+'"]');
  document.querySelectorAll('section').forEach(s=>s.hidden=s!==tab);
  document.querySelectorAll('nav a').forEach(a=>{a.classList.toggle('active',a.hash==='#'+(tab.classList.contains('workspace')?'library':tab.id));if(a.classList.contains('active')){document.title=a.textContent+' · 游戏广告策划台';a.parentElement.scrollLeft=a.offsetLeft-a.parentElement.offsetLeft-14}});
  document.querySelectorAll('video').forEach(video=>{if(!tab.contains(video))video.pause()});window.scrollTo(0,0)
@@ -30,7 +30,7 @@ read('feed','topics',feeds=>{
   f.items.filter(x=>x.title.toLowerCase().includes(q)).forEach(x=>{
    const row=el('div',null,'row'),pick=el('button','＋ 选用');
    pick.onclick=()=>{
-    $('idea').value=x.title;list.querySelectorAll('button').forEach(b=>{b.textContent='＋ 选用';b.classList.remove('active')});pick.className='active';pick.textContent='已选用';
+    $('topic').value=x.title.slice(0,160);refreshPreview();list.querySelectorAll('button').forEach(b=>{b.textContent='＋ 选用';b.classList.remove('active')});pick.className='active';pick.textContent='已选用';
     if(innerWidth<=740)document.querySelector('.idea').scrollIntoView({behavior:'smooth'})
    };
    row.append(el('span',String(x.rank).padStart(2,'0'),'rank'),link(x.title,x.url),pick);list.append(row)
@@ -63,19 +63,6 @@ const genres={
  '模拟养成':['升级店铺，提高出餐速度','队伍排到街角，先升级哪台机器？','订单堆满柜台，顾客开始离开','忙乱小店变成整齐的流水线','从瓶颈处切入，点选升级，观察顾客等待时间的变化'],
  '自定义':['展示一次真实操作和对应反馈','只剩一次操作，你会怎么选？','展示失败前一秒，突出目标与障碍','先展示成功时的画面，再回到初始状态','近景跟随操作，显示输入和反馈的对应关系']
 };
-for(const key of Object.keys(genres))for(const id of ['genre','category'])$(id).append(new Option(key,key));
-let version=0;
-function generate(){
- const [base,q,r,t,action]=genres[$('category').value],feature=$('benefit').value.trim(),topic=$('topic').value.trim(),game=$('game').value.trim()||'你的游戏',d=+$('duration').value;
- const hooks=feature?['突出「'+feature+'」中的决定性选择。字幕：你会先做哪一步？','先展示「'+feature+'」操作失误的一刻，停在结果揭晓前。','用一秒展示「'+feature+'」成功后的变化，再倒回操作前。']:[q,r,t];
- const steps=[game+' ｜ '+d+' 秒竖屏广告 · '+['选择题','危机','结果前置'][version],topic?'灵感：'+topic:'创意方向：'+(feature||base),'','0–3 秒  /  开场',hooks[version],topic?'把「'+topic+'」中可迁移的情绪或动作放进首镜，用游戏内场景表现。':'保持单一视觉焦点，首屏展示主要目标。','',d===15?'3–9 秒  /  操作':'3–14 秒  /  操作','实机演示「'+(feature||base)+'」。'+(feature?'从初始状态开始，跟随手指，完整展示一次关键输入':action)+'。'];
- if(d===30)steps.push('','14–21 秒  /  对照','同一局面再试一次，只改变一个操作，对照两次结果。');
- steps.push('',d===15?'9–13 秒  /  反馈':'21–27 秒  /  反馈','对照操作前后的真实画面，停留一秒，让玩家看清变化。','',d===15?'13–15 秒  /  尾板':'27–30 秒  /  尾板',game+' · 换你来试试。','', '测试建议：保持玩法段和尾板一致，只替换前三秒。');
- $('draft').value=steps.join('\n')
-}
-$('start').onclick=()=>{for(const [a,b] of [['topic','idea'],['category','genre'],['benefit','feature']])$(a).value=$(b).value;$('variants').firstChild.click();location.hash='script'};
-switcher('variants',['选择题','危机','先看结果'],i=>{version=i;generate()});
-$('generate').onclick=generate;$('save').onclick=()=>download('游戏广告分镜.txt',$('draft').value);
 const v=$('player');let mediaURL;
 const lock=x=>{$('frames').disabled=$('capture').disabled=x};
 $('file').onchange=()=>{
@@ -104,29 +91,63 @@ $('frames').onclick=async()=>{
 };
 $('notes').onclick=()=>download('视频拆解.txt',[$('file').files[0]?.name||'拆解笔记','开场钩子',$('hook').value,'玩法与反馈',$('body').value,'结尾与测试',$('end').value].join('\n\n'));
 let index=0;
+function readMetrics(tr){
+ const inputs=[...tr.querySelectorAll('input')];
+ const name=inputs.shift().value.trim()||'未命名素材';
+ const [views,clicks,installs,spend,active,payers]=inputs.map(input=>input.value===''||!input.validity.valid?null:input.valueAsNumber);
+ const rate=(x,y,percent=true)=>x!==null&&y>0?x/y*(percent?100:1):null;
+ const exceeds=(x,y)=>x!==null&&y!==null&&x>y;
+ let error='';
+ if(inputs.some(input=>!input.validity.valid))error='请核对输入。人数和次数应为非负整数，消耗不能为负。';
+ else if(exceeds(clicks,views)||exceeds(installs,clicks))error='请检查曝光、点击和安装是否采用同一点击归因口径。';
+ else if(exceeds(active,installs)||exceeds(payers,installs))error='第 7 日活跃人数和付费人数不能超过同批安装人数。';
+ const scores=[rate(clicks,views),rate(installs,clicks),rate(spend,installs,false),rate(active,installs),rate(payers,installs)];
+ scores.forEach((n,i)=>tr.cells[[5,6,7,9,11][i]].textContent=error||n===null?'—':n.toFixed(2)+(i===2?'':'%'));
+ return {name,error,scores}
+}
 function compare(){
- const scores=[];
- for(const tr of $('tests').children){
-  const [name,a,b,c,d]=tr.querySelectorAll('input'),valid=x=>x.value!==''&&x.validity.valid;
-  const rate=(x,y,k=1)=>valid(x)&&valid(y)&&+y.value>0?x.value*k/y.value:null;
-  const results=[rate(b,a,100),rate(c,b,100),rate(d,c)];
-  results.forEach((n,i)=>tr.cells[i+5].textContent=n===null?'—':n.toFixed(2)+(i===2?'':'%'));
-  if(results[2]!==null)scores.push([name.value,results[2]])
+ const rows=[...$('tests').children].map(readMetrics);
+ const costs=rows.filter(r=>!r.error&&r.scores[2]!==null).sort((a,b)=>a.scores[2]-b.scores[2]);
+ $('summary').textContent=costs.length>1?'最低 CPI · '+costs.filter(r=>r.scores[2]===costs[0].scores[2]).map(r=>r.name).join('、')+'（'+costs[0].scores[2].toFixed(2)+'）':'填写至少两组消耗和安装数，比较单次安装成本。';
+ const panel=$('diagnosis');
+ panel.replaceChildren();
+ for(const [i,row] of rows.entries()){
+  const tips=[];
+  if(row.error)tips.push(row.error);
+  else if(i&&!rows[0].error){
+   const base=rows[0].scores;
+   const deltas=row.scores.map((n,j)=>n===null||base[j]===null?null:n-base[j]);
+   const [ctr,cvr,cpi,d7,paid]=deltas;
+   if(d7<0)tips.push('第 7 日留存率较低。对照广告和首局录像，测试更早展示真实规则。');
+   if(paid<0)tips.push('付费率较低。保持开头一致，把主体换成实际成长选择，标明付费条件。');
+   if(cvr<0)tips.push(ctr>0?'点击率更高，但安装转化率较低。核对广告承诺与商店首图，先测试首图。':'安装转化率较低。核查下载路径，再测试与广告一致的商店截图。');
+   if(ctr<0)tips.push('点击率较低。保留操作和尾板，试试把结果放到首秒。');
+   if(!tips.length&&cpi>0)tips.push('单次安装成本较高。先分版位核对曝光成本和出价。');
+   if(!tips.length&&deltas.some(n=>n!==null))tips.push('已填指标未见劣势。核对样本量和观察周期，再用相同条件复测。');
+   if(!tips.length)continue;
+   const diff=deltas.flatMap((n,j)=>n===null?[]:[['CTR','CVR','CPI','D7 留存率','付费率'][j]+' '+(n>0?'+':'')+n.toFixed(2)+(j===2?'':' 个百分点')]);
+   tips.unshift(diff.join('　'))
+  }
+  if(tips.length){
+   const box=el('div',null,'note');
+   box.append(el('b',row.error?row.name:row.name+' 对比 '+rows[0].name),...tips.map(t=>el('p',t)));
+   panel.append(box)
+  }
  }
- scores.sort((a,b)=>a[1]-b[1]);
- $('summary').textContent=scores.length>1?'最低 CPI · '+scores.filter(s=>s[1]===scores[0][1]).map(s=>s[0]).join('、')+'（'+scores[0][1].toFixed(2)+'）':'填写至少两组消耗和安装数，比较单次安装成本。'
+ if(!panel.children.length)panel.append(el('p','请在第一行和另一行填写至少一组可比较的数据，例如曝光和点击。'))
 }
 function add(){
  const tr=el('tr');index++;
- ['素材名称','曝光','点击','安装','消耗'].forEach((label,i)=>{const input=el('input');input.setAttribute('aria-label',label+index);if(i){input.type='number';input.min=0;input.step=i===4?'any':'1'}else input.value='素材 '+index;input.oninput=compare;const td=el('td');td.append(input);tr.append(td)});
- for(let i=0;i<3;i++)tr.append(el('td'));
+ const fields=['素材名称','曝光','点击','安装','消耗',null,null,null,'第7日活跃',null,'付费人数',null];
+ fields.forEach((label,i)=>{
+  const td=el('td');tr.append(td);
+  if(!label)return;
+  const input=el('input');input.setAttribute('aria-label',label+index);
+  if(i){input.type='number';input.min=0;input.step=i===4?'any':'1'}
+  else input.value='素材 '+index;
+  input.oninput=compare;td.append(input)
+ });
  const td=el('td'),b=el('button','移除');b.onclick=()=>{tr.remove();compare()};td.append(b);tr.append(td);$('tests').append(tr);compare()
 }
 $('add').onclick=add;add();add();
-$('csv').onclick=()=>{
- const csv=[...$('compare').rows].map(tr=>[...tr.cells].slice(0,8).map(td=>{
- let val=td.querySelector('input')?.value??td.textContent;if(/^\s*[=@+\-]/.test(val))val="'"+val;
- return '"'+val.replaceAll('"','""')+'"'
- }).join(',')).join('\r\n');download('素材复盘.csv',csv,'text/csv;charset=utf-8')
-};
-
+$('csv').onclick=()=>downloadRows('素材复盘',[...$('compare').rows].map(tr=>[...tr.cells].slice(0,-1).map(td=>td.querySelector('input')?.value??td.textContent)));

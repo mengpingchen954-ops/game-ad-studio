@@ -21,7 +21,7 @@ function downloadRows(name,rows){
  download(name+'.csv',rows.map(r=>r.map(quote).join(',')).join('\r\n'),'text/csv;charset=utf-8')
 }
 function toDraft(topic){
- $('topic').value=String(topic).slice(0,160);$('variants').firstChild.click();location.hash='script'
+ $('topic').value=String(topic).slice(0,160);refreshPreview();beginDraft()
 }
 read('projects','projects',projects=>{
  const groups=['全部','热点与调研','视频分析','创意与复盘'];
@@ -139,19 +139,26 @@ function mountImport(tt){
 }
 mountImport(false);mountImport(true);
 
+let draftBrief='';
 function loadMaterial(name,a,b,c){
- $('creative').value=name;$('intro').value=a;$('middle').value=b;$('outro').value=c
+ draftBrief='';$('planText').value='';$('savePlan').disabled=true;$('creative').value=name;$('intro').value=a;$('middle').value=b;$('outro').value=c
 }
 $('fromNotes').onclick=()=>loadMaterial($('file').files[0]?.name||'',$('hook').value,$('body').value,$('end').value);
 $('fromDraft').onclick=()=>{
- const d=$('draft').value.split(/\n\n/);
- loadMaterial($('game').value||'分镜草稿',d[1]||'',d.slice(2,-2).join('\n'),(d.at(-2)||'').replaceAll('\n',' '))
+ const text=$('draft').value.trim();
+ const blocks=text.split(/(?:^|\n)(?=\d+–\d+ 秒  \/  |制作备注 · )/);
+ const tail=blocks.findIndex(b=>b.includes(' /  尾板'));
+ if(tail<2){loadMaterial($('game').value||'分镜草稿','',text,'');return}
+ loadMaterial(blocks[0].split(' ｜ ')[0],blocks[1].trim(),blocks.slice(2,tail).join('\n').trim(),blocks[tail].trim().replaceAll('\n',' '));
+ const header=blocks[0].trim().split(' ｜ ').slice(1).join(' ｜ ');
+ const notes=blocks[tail+1]?.trim().replace('测试建议 · 固定主体与尾板，只替换开场。','后续指标 · ');
+ draftBrief=[header,notes].filter(Boolean).join('\n')
 };
 $('makePlan').onclick=()=>{
  const key=$('change').selectedIndex;
  const labels=['开场钩子','主体玩法','尾板行动'],values=['intro','middle','outro'].map(id=>$(id).value.trim()||'沿用原素材');
- const suggestions=['把玩法结果提前到首秒，再切回挑战开始的画面。','保留玩法和时长，用连续操作替换剪辑跳切。','用“你能完成挑战吗？”替换原行动文案。'];
- $('planText').value=[$('creative').value||'新素材','测试变量 · '+labels[key],'','A 版 / 对照',...labels.map((s,i)=>s+' · '+values[i]),'','B 版 / 实验','只调整'+labels[key]+'。'+suggestions[key],'保持'+labels.filter((_,i)=>i!==key).join('、')+'一致。','','观察指标 · '+['前三秒留存、CTR','完播率、安装转化率','安装转化率、CPI'][key],'固定市场、受众、版位、出价和归因窗口，同期随机分流。样本不足时保留两版。'].join('\n');
+ const suggestions=[draftBrief.includes('结果前置')?'改用提问开场，把结果留到反馈段。':'把玩法结果提前到首秒，再切回挑战开始的画面。',values[1].includes('连续录屏')?'保持玩法和时长，只在关键操作上加入局部放大。':'保留玩法和时长，用连续操作替换剪辑跳切。','用“你能完成挑战吗？”替换原行动文案。'];
+ $('planText').value=[$('creative').value||'新素材',...(draftBrief?[draftBrief]:[]),'测试变量 · '+labels[key],'','A 版 / 对照',...labels.map((s,i)=>s+' · '+values[i]),'','B 版 / 实验','只调整'+labels[key]+'。'+suggestions[key],'保持'+labels.filter((_,i)=>i!==key).join('、')+'一致。','','观察指标 · '+['前三秒留存、CTR','完播率、安装转化率','安装转化率、CPI'][key],'固定市场、受众、版位、出价和归因窗口，同期随机分流。样本不足时保留两版。'].join('\n');
  $('savePlan').disabled=false
 };
 $('planText').oninput=()=>$('savePlan').disabled=!$('planText').value.trim();

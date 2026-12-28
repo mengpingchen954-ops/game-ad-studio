@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>灵感雷达 · 游戏广告策划台</title>
-<meta name="referrer" content="no-referrer"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="tools.css"><link rel="icon" href="mark.svg"></head>
+<meta name="referrer" content="no-referrer"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="tools.css"><link rel="stylesheet" href="guide.css?v=1"><link rel="icon" href="mark.svg"></head>
 <body>
 <header><div class="wrap"><a class="logo" href="#home"><img src="mark.svg" width="36" height="36">游戏广告策划台</a><nav>
-<a href="#home">灵感雷达</a><a href="#ads">竞品调研</a><a href="#script">脚本分镜</a><a href="#video">视频拆解</a><a href="#metrics">投放复盘</a><a href="#library">工具库</a>
+<a href="#home">灵感雷达</a><a href="#guide">创意指南</a><a href="#ads">竞品调研</a><a href="#script">脚本分镜</a><a href="#video">视频拆解</a><a href="#metrics">投放复盘</a><a href="#library">工具库</a>
 </nav></div></header>
 <main class="wrap">
 <section id="home">
-<div class="hero"><div><div class="eyebrow"><i></i> TREND RADAR</div><h1>今天，从哪个热点开始？</h1><p>浏览平台热榜，挑一个灵感，写成你的游戏广告。</p></div><img src="radar.svg" alt=""></div>
+<div class="hero"><div><div class="eyebrow"><i></i> TREND RADAR</div><h1>今天，从哪个热点开始？</h1><p>从热榜选题，或从玩家的动机出发，写一条游戏广告。</p></div><img src="radar.svg" alt=""></div>
 <div class="split">
 <article><div class="line"><h2>平台热榜</h2><small id="stamp"></small></div>
 <div class="line filters"><div class="switch" id="platforms"></div><input id="keyword" type="search" placeholder="搜索当前热榜" aria-label="搜索当前热榜"></div>
@@ -15,11 +15,72 @@
 <small>来源 · NewsNow 公开话题，每 4 小时尝试更新。排名仅代表平台热度。</small></article>
 <aside><article class="idea"><div class="line"><h2>创意草稿</h2><span class="tag">模板生成</span></div>
 <p>选用热榜话题，或直接写下你的点子。</p>
-<label>灵感主题<textarea id="idea" rows="3" maxlength="160" placeholder="例如，只有一块木板，怎么跨过悬崖？"></textarea></label>
+<label>灵感主题<textarea id="idea" rows="2" maxlength="160" placeholder="例如，只有一块木板，怎么跨过悬崖？"></textarea></label>
 <label>游戏品类<select id="genre"></select></label>
 <label>核心玩法或卖点<input id="feature" maxlength="90" placeholder="例如，合成工具，搭桥过关"></label>
+<div class="line pickTitle"><strong>玩家动机</strong><a href="#guide" data-step="1">查看创意指南 →</a></div>
+<div class="motives" id="homeMotives" role="group" aria-label="玩家动机"></div>
+<p class="hint" id="homeCue" aria-live="polite"></p>
 <button id="start" class="primary full">生成分镜草稿　→</button>
 </article><article class="short"><h3>常用入口</h3><a href="#ads">查看竞品投放样本 <b>↗</b></a><a href="#video">从视频提取关键帧 <b>↗</b></a><a href="#library">浏览 13 个开源与研究项目 <b>↗</b></a></article></aside>
+</div></section>
+<section id="guide" hidden>
+<h1>创意指南</h1><p>从一个真实玩法出发，选出想打动的玩家，再设计前三秒。每一步都能预览，也可以直接生成分镜。</p>
+<div class="split">
+<div>
+<article id="workbook">
+<button id="jumpPreview">查看当前创意预览 ↓</button>
+<div class="stages" id="stages" role="group" aria-label="策划步骤"></div>
+<div id="stageBody">
+<div>
+<h2>哪一次操作最能体现乐趣？</h2>
+<p>回看一局实机录像，找出玩家主动做决定的瞬间。用「做了什么，结果怎样」写下卖点。</p>
+<div id="types" class="choices"></div>
+<label>核心玩法或卖点<input id="guideFeature" maxlength="90"></label>
+<div class="note"><b>按反馈速度剪镜头</b><p id="pacing"></p></div>
+</div>
+<div hidden>
+<h2>玩家为什么愿意试一局？</h2>
+<p>按出现频率和重要性给玩法排序，先选一个主要动机。核对手头的录屏、出镜授权和投放版位。</p>
+<div id="why" class="choices"></div>
+<div class="fields"><label>变现方式<select id="guideModel"></select></label><label>投放渠道<select id="guideChannel"></select></label></div>
+<div class="note"><b>素材与渠道</b><p id="channelCue"></p><p id="modelCue"></p></div>
+</div>
+<div hidden>
+<h2>用什么手法让人看懂玩法？</h2>
+<p>先用观众熟悉的动作吸引注意，再给核心玩家看决定成败的操作。以下十种手法均以真实玩法为准。</p>
+<div id="treatments" class="choices"></div>
+<div class="note"><b>拍摄示例</b><p id="example"></p></div>
+<details open><summary>画面与文案自检 · 四大调</summary>
+<ul class="review"><li><b>元素</b>　只留一个操作目标，奖励和数值都能在游戏里核实吗？</li>
+<li><b>色彩</b>　主色沿用游戏画面，关键道具与背景的明暗差够吗？</li>
+<li><b>构图</b>　手指、字幕和平台按钮会挡住操作结果吗？</li>
+<li><b>文案</b>　静音看一遍，第一句话和画面能一起说明挑战吗？</li></ul></details>
+</div>
+<div hidden>
+<h2>下一版只改哪一处？</h2>
+<p>先固定市场、版位、受众和归因窗口。给每个版本记下假设，等样本充足再决定是否继续投放。</p>
+<div class="note"><b>本轮观察指标</b><p id="measureCue"></p></div>
+<ul class="review">
+<li><b>玩家</b>　找目标玩家复述首镜。如果说不出目标，删掉无关角色，保留一个动词。</li>
+<li><b>渠道</b>　分开看不同版位。测试本地口播时，保持实机段和尾板相同。</li>
+<li><b>创意</b>　点击少，先试另一个开场。点击多、安装少，先核对广告承诺与下载页。</li>
+<li><b>商店页</b>　让第一张截图接住广告的核心操作，再检查本地化标题和首局体验。</li>
+<li><b>老玩家召回</b>　单独测试老玩家真实可玩的新关卡，按回流和后续活跃评估，与新客分开统计。</li></ul>
+<div class="line"><a href="#plan">制定 A/B 测试计划 →</a><a href="#metrics">比较投放数据 →</a></div>
+</div>
+</div>
+<div class="line" id="stepBar"><small></small><button id="nextStep"></button></div>
+</article>
+<article id="reading"><details><summary>参考文章与应用说明 · 6 篇</summary><p>以下是本站整理的实践建议。例句为演示，渠道表现和案例数据需要用自己的投放结果验证。</p><div id="sourcesList"></div></details></article>
+</div>
+<aside class="preview" tabindex="-1"><article>
+<div class="slate"><div class="eyebrow">STORYBOARD</div><h2>创意预览</h2></div>
+<div id="previewText" aria-live="polite"></div>
+<label>灵感主题（可选）<input id="guideTopic" maxlength="160" placeholder="从热榜带入，或填写自己的点子"></label>
+<button id="useGuide" class="primary full">生成分镜草稿　→</button>
+<small>生成时将替换现有草稿。</small>
+</article></aside>
 </div></section>
 <section id="ads" hidden><h1>竞品调研</h1><p>按产品或媒体筛选历史投放记录，也可以前往广告平台查看当前素材。</p>
 <article><div class="line"><h2>查找新广告</h2><a href="https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en" target="_blank" rel="noopener">TikTok 热门广告 ↗</a></div>
@@ -28,26 +89,30 @@
 <div class="line filters"><div class="switch" id="sources"></div><input type="search" id="filter" aria-label="查找产品或媒体" placeholder="查找产品或媒体"><select id="sort" aria-label="排序"><option value="3">曝光估值从高到低</option><option value="4">投放天数从高到低</option><option value="5">视频时长从短到长</option></select></div>
 <p>两平台的曝光估值口径不同，分开排序。详情页可能需要登录或订阅。</p><div class="table"><table><thead><tr><th>游戏</th><th>媒体</th><th>曝光估值</th><th>投放天数</th><th>时长</th><th>广告</th></tr></thead><tbody id="samples"></tbody></table></div>
 <p><a href="https://github.com/729374463c-code/slg-material-crawler" target="_blank" rel="noopener">数据出处 ↗</a>　<a href="LICENSE-samples.txt">MIT 许可</a></p></article></section>
-<section id="script" hidden><h1>脚本分镜</h1><p>按品类和时长生成三种开头，选好方向后可直接改稿。切换模板会重建草稿，请先下载要保留的修改。</p>
-<div class="split reverse"><article><h2>创意设定</h2><label>灵感主题<textarea rows="3" id="topic" maxlength="160"></textarea></label>
+<section id="script" hidden><h1>脚本分镜</h1><p>按动机和渠道设计镜头。切换开头或重新生成会替换草稿，请先下载要保留的修改。</p>
+<div class="split reverse"><article><div class="line"><h2>创意设定</h2><a href="#guide" data-step="2">选创意手法 →</a></div><label>灵感主题<textarea rows="2" id="topic" maxlength="160"></textarea></label>
 <label>游戏名称<input id="game" placeholder="填写你的游戏名" maxlength="60"></label>
-<label>游戏品类<select id="category"></select></label>
+
 <label>核心玩法或卖点<input id="benefit" maxlength="90" placeholder="留空使用品类示例"></label>
-<label>视频时长<select id="duration"><option value="15">15 秒</option><option value="30">30 秒</option></select></label>
+<div class="fields"><label>游戏品类<select id="category"></select></label><label>视频时长<select id="duration"><option value="15">15 秒</option><option value="30">30 秒</option></select></label>
+<label>玩家动机<select id="motive"></select></label><label>创意手法<select id="treatment"></select></label>
+<label>变现方式<select id="model"></select></label><label>投放渠道<select id="channel"></select></label></div>
 <button class="primary full" id="generate">重新生成草稿</button></article>
-<article><div class="line"><h2>分镜草稿</h2><a href="#plan">测试计划 →</a><div class="switch" id="variants"></div></div><textarea id="draft" aria-label="分镜草稿" rows="18"></textarea>
+<article><div class="line"><h2>分镜草稿</h2><a href="#plan" id="draftPlan">带入测试计划 →</a><div class="switch" id="variants"></div></div><textarea id="draft" aria-label="分镜草稿" rows="20"></textarea>
 <div class="line"><small>仅供创意参考，请核对真实玩法及素材使用权。</small><button id="save">下载文本 ↓</button></div></article></div></section>
 <section id="video" hidden><h1>视频拆解</h1><p>视频仅在本机处理。建议选择浏览器支持的 MP4 或 WebM 文件。</p>
 <div class="split"><article><h2>画面预览</h2><input id="file" aria-label="选择本地视频" type="file" accept="video/*"><video id="player" controls playsinline preload="metadata"></video>
 <div class="line"><button id="frames" class="primary" disabled>提取关键帧</button><button id="capture" disabled>保存当前帧 ↓</button><small id="state" role="status"></small></div>
 <div id="gallery"></div></article>
 <article><div class="line"><h2>拆解笔记</h2><a href="#plan">制定测试计划 →</a></div><p>提取开场、前 3 秒、主体和结尾画面，点击缩略图保存。</p>
-<label>开场钩子<textarea id="hook" rows="3" placeholder="第一眼看到什么？什么冲突让人停留？"></textarea></label>
-<label>玩法与反馈<textarea id="body" rows="3" placeholder="做了什么操作？画面发生了什么变化？"></textarea></label>
-<label>结尾行动与下一轮测试<textarea id="end" rows="3" placeholder="如何引导下载？下个版本只改哪一点？"></textarea></label>
+<label>开场钩子<textarea id="hook" rows="3" placeholder="第一眼看到什么？什么冲突让人停留？对应哪种玩家动机？"></textarea></label>
+<label>玩法与反馈<textarea id="body" rows="3" placeholder="做了什么操作？多久看到反馈？首局能复现吗？"></textarea></label>
+<label>结尾行动与下一轮测试<textarea id="end" rows="3" placeholder="尾板与商店首图一致吗？下个版本只改哪一点，观察什么指标？"></textarea></label>
 <button id="notes" class="primary full">下载拆解笔记 ↓</button></article></div></section>
-<section id="metrics" hidden><h1>投放复盘</h1><p>录入同一市场、币种和归因周期的实际数据，比较各素材的点击率、安装转化率和单次安装成本。</p>
-<article><div class="line"><h2>素材对比</h2><button id="add">＋ 增加素材</button></div><div class="table"><table id="compare"><thead><tr><th>素材</th><th>曝光</th><th>点击</th><th>安装</th><th>消耗</th><th>CTR</th><th>CVR</th><th>CPI</th><th></th></tr></thead><tbody id="tests"></tbody></table></div><p id="summary" role="status"></p><button id="csv" class="primary">导出 CSV ↓</button><p>CTR = 点击 / 曝光　·　CVR = 安装 / 点击　·　CPI = 消耗 / 安装。未填写或分母为零时显示横线。</p></article></section>
+<section id="metrics" hidden><h1>投放复盘</h1><p>录入同一市场、币种和归因周期的实际数据，以第一行作对照，比较获客成本和安装后的用户表现。</p>
+<article><div class="line"><h2>素材对比</h2><button id="add">＋ 增加素材</button></div><div class="table"><table id="compare"><thead><tr><th>素材</th><th>曝光</th><th>点击</th><th>安装</th><th>消耗</th><th>CTR</th><th>CVR</th><th>CPI</th><th>第 7 日活跃</th><th>D7 留存率</th><th>付费人数</th><th>付费率</th><th></th></tr></thead><tbody id="tests"></tbody></table></div><p id="summary" role="status"></p><button id="csv" class="primary">导出 CSV ↓</button><p>CTR = 点击 / 曝光　·　CVR = 安装 / 点击　·　CPI = 消耗 / 安装。留存率和付费率均以同批安装人数为分母。选填安装后第 7 天活跃人数及同一观察期内的去重付费人数，未到观察日请留空。无有效分母或数据缺失时显示横线。</p></article>
+<article><div class="line"><h2>下一轮测试建议</h2><a href="#plan">制定测试计划 →</a></div>
+<p>以点击归因的安装为准。差异只用于提出假设，样本量、渠道和归因差异都可能影响结果。</p><div id="diagnosis" role="status"></div></article></section>
 <section id="library" hidden><h1>工具库</h1><p>直接打开工具处理素材。热榜按计划更新，视频和导入文件仅在浏览器中分析。</p><div class="line toolsbar"><div class="switch" id="groups"></div><small id="numTools"></small></div><div id="projects"></div></section>
 <section class="workspace" hidden id="global">
 <article><div class="line"><h2>Google Trends 热搜</h2><small id="regionDate"></small></div>
@@ -76,7 +141,7 @@
 <p>来自 2026 年 8 月的历史样本。按广告详情链接排除重复记录，保留不同投放记录。可手工补充创意分析。</p>
 <div class="table"><table><thead><tr><th>产品</th><th>平台 / 媒体</th><th>曝光估值</th><th>天数</th><th>时长</th><th></th></tr></thead><tbody id="picked"></tbody></table></div>
 <div class="line"><button id="sampleReport">载入 3 条示例</button><small id="reportSize"></small></div></article>
-<article><h2>调研结论</h2><p id="reportStats"></p><textarea id="insights" rows="5" placeholder="记录前三秒钩子、玩法反馈和下一轮值得验证的变化。"></textarea>
+<article><h2>调研结论</h2><p id="reportStats"></p><textarea id="insights" rows="5" placeholder="记录目标玩家、前三秒钩子、实机操作和反馈。下一轮只验证一个变化，写下观察指标。"></textarea>
 <button class="primary" id="saveReport">导出 Markdown 报告 ↓</button></article></section>
 <section class="workspace" hidden id="inspect"></section>
 <section class="workspace" hidden id="duo"></section>
@@ -87,5 +152,5 @@
 <article><h2>事件时间线</h2><p>点击时间回看画面。更换视频前请先导出记录。</p><div id="events"></div><button id="exportTime" disabled>下载事件表 ↓</button></article></div></section>
 
 <footer>游戏广告策划台　/　输入内容和本地视频不上传。刷新页面前请下载需要保留的内容。</footer>
-</main><script src="hooks.js"></script><script src="app.js?v=2"></script><script src="tools.js"></script></body></html>
+</main><script src="hooks.js"></script><script src="app.js?v=3"></script><script src="guide.js?v=1"></script><script src="tools.js?v=3"></script></body></html>
 
