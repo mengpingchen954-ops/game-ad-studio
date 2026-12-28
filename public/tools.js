@@ -140,8 +140,9 @@ function mountImport(tt){
 mountImport(false);mountImport(true);
 
 let draftBrief='';
+$('change').addEventListener('change',()=>{$('experiment').value=''});
 function loadMaterial(name,a,b,c){
- draftBrief='';$('planText').value='';$('savePlan').disabled=true;$('creative').value=name;$('intro').value=a;$('middle').value=b;$('outro').value=c
+ draftBrief='';$('experiment').value='';$('planText').value='';$('savePlan').disabled=true;$('creative').value=name;$('intro').value=a;$('middle').value=b;$('outro').value=c
 }
 $('fromNotes').onclick=()=>loadMaterial($('file').files[0]?.name||'',$('hook').value,$('body').value,$('end').value);
 $('fromDraft').onclick=()=>{
@@ -158,7 +159,7 @@ $('makePlan').onclick=()=>{
  const key=$('change').selectedIndex;
  const labels=['开场钩子','主体玩法','尾板行动'],values=['intro','middle','outro'].map(id=>$(id).value.trim()||'沿用原素材');
  const suggestions=[draftBrief.includes('结果前置')?'改用提问开场，把结果留到反馈段。':'把玩法结果提前到首秒，再切回挑战开始的画面。',values[1].includes('连续录屏')?'保持玩法和时长，只在关键操作上加入局部放大。':'保留玩法和时长，用连续操作替换剪辑跳切。','用“你能完成挑战吗？”替换原行动文案。'];
- $('planText').value=[$('creative').value||'新素材',...(draftBrief?[draftBrief]:[]),'测试变量 · '+labels[key],'','A 版 / 对照',...labels.map((s,i)=>s+' · '+values[i]),'','B 版 / 实验','只调整'+labels[key]+'。'+suggestions[key],'保持'+labels.filter((_,i)=>i!==key).join('、')+'一致。','','观察指标 · '+['前三秒留存、CTR','完播率、安装转化率','安装转化率、CPI'][key],'固定市场、受众、版位、出价和归因窗口，同期随机分流。样本不足时保留两版。'].join('\n');
+ $('planText').value=[$('creative').value||'新素材',...(draftBrief?[draftBrief]:[]),'测试变量 · '+labels[key],'','A 版 / 对照',...labels.map((s,i)=>s+' · '+values[i]),'','B 版 / 实验','只调整'+labels[key]+'。'+($('experiment').value.trim()||suggestions[key]),'保持'+labels.filter((_,i)=>i!==key).join('、')+'一致。','','观察指标 · '+['前三秒留存、CTR','完播率、安装转化率','安装转化率、CPI'][key],'固定市场、受众、版位、出价和归因窗口，同期随机分流。样本不足时保留两版。'].join('\n');
  $('savePlan').disabled=false
 };
 $('planText').oninput=()=>$('savePlan').disabled=!$('planText').value.trim();
@@ -184,7 +185,7 @@ function renderReport(){
 }
 renderReport();
 $('sampleReport').onclick=()=>read('samples','reportStats',data=>{[data[0],data[10],data.at(-1)].forEach(collect)});
-$('saveReport').onclick=()=>download('竞品调研报告.md',['# 游戏广告调研','2026 年 8 月历史样本。按广告链接去重。曝光为平台估值，不能推算收益。',$('reportStats').textContent,'## 分析',$('insights').value||'待补充','## 记录',...[...chosen.values()].map(([s,n,m,x,d,l,u])=>'- ['+n+']('+u+') · '+s+' / '+m+' · 曝光估值 '+x+' 次 · '+d+' 天 · '+l+' 秒')].join('\n\n'));
+$('saveReport').onclick=()=>download('竞品调研报告.md',['# 游戏广告调研','2026 年 8 月历史样本。按广告链接去重。曝光为平台估值，不能推算收益。',$('reportStats').textContent,'## 分析',$('insights').value||'待补充',...(window.practice?.research()||[]),'## 记录',...[...chosen.values()].map(([s,n,m,x,d,l,u])=>'- ['+n+']('+u+') · '+s+' / '+m+' · 曝光估值 '+x+' 次 · '+d+' 天 · '+l+' 秒')].join('\n\n'));
 function attachLocal(file,video){
  if(video.src)URL.revokeObjectURL(video.src);
  video.src=URL.createObjectURL(file);video.load()

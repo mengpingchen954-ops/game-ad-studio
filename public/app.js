@@ -11,7 +11,9 @@ function switcher(id,labels,cb){
  root.firstChild.click()
 }
 function route(){
- const tab=document.querySelector('section[id="'+(['guide','ads','script','video','metrics','library','watch','tiktok','hooklab','plan','inspect','duo','report','timeline','global'].includes(location.hash.slice(1))?location.hash.slice(1):'home')+'"]');
+ const hash=location.hash.slice(1);
+ const target=['experience','audience','design','growth','diagnose'].includes(hash)?$('methods'):$(hash);
+ const tab=target?.matches('main > section')?target:$('home');
  document.querySelectorAll('section').forEach(s=>s.hidden=s!==tab);
  document.querySelectorAll('nav a').forEach(a=>{a.classList.toggle('active',a.hash==='#'+(tab.classList.contains('workspace')?'library':tab.id));if(a.classList.contains('active')){document.title=a.textContent+' · 游戏广告策划台';a.parentElement.scrollLeft=a.offsetLeft-a.parentElement.offsetLeft-14}});
  document.querySelectorAll('video').forEach(video=>{if(!tab.contains(video))video.pause()});window.scrollTo(0,0)

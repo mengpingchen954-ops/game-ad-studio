@@ -1,0 +1,105 @@
+#methods [hidden],label[hidden]{display:none!important}
+.methodEntry,.deeper{display:inline-block;margin-top:10px;font-size:14px;font-weight:600}
+.methodEntry{border-bottom:1px solid #abc7bc}
+#activeSettings{color:#376558;font-size:13px;margin-top:8px}
+.deepLinks,.practiceTabs{display:flex;align-items:center;flex-wrap:wrap;gap:10px 22px;margin:0 0 20px;font-size:14px}
+.deepLinks a:first-child{font-weight:bold;color:#b43a14}
+.practiceHead{margin:28px 0 20px}
+.practiceHead h1{margin:0}
+.practiceTabs{border-bottom:1px solid #dce3dd;gap:4px 24px}
+.practiceTabs a{font-size:15px;color:#53655f;font-weight:bold;padding:9px 4px 13px;border-bottom:3px solid transparent}
+.practiceTabs a:hover,.practiceTabs .current{color:#c23c13;border-color:#f95a28}
+#books{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:18px 0}
+#books button{display:grid;grid-template-columns:1fr auto;align-items:center;background:#f7f9f6;border-color:#e1e7df;text-align:left;padding:13px 16px;gap:5px}
+#books strong{font-size:16px;grid-column:1/-1}
+#books span{font-size:12px;color:#50665d;grid-area:1/2;}
+#books small{font-weight:500;color:#567068}
+#books button:hover{border-color:#81a498}
+#books button[aria-pressed=true]{background:#1e4036;border-color:#1e4036;color:#fff}
+#books [aria-pressed=true] small,#books [aria-pressed=true] span{color:#cbe9dc}
+#findMethod,#metricRow{width:auto;flex:1 1 180px}
+.directory button[aria-pressed=true],.lesson button[aria-pressed=true]{color:#b73314;background:#fff3ed;border-color:#ed6b41}
+#methodList>a{font-size:14px;font-weight:bold;display:block;margin:0 0 15px}
+#methodList h3{background:#f1f5f0;padding:10px 14px;border-radius:8px;scroll-margin:15px}
+.lesson{padding:18px 10px;border-bottom:1px solid var(--line);margin-bottom:7px}
+.lesson>p{margin:6px 0;color:#3d504a}
+.lesson small{display:block;line-height:1.7}
+.lesson .actions{margin-top:12px}
+.lesson button,#inUse button,#toc button,.context button{font-size:13px;padding:6px 10px}
+.lesson button:last-child,#toc button,.context button{color:#166052;border:none}
+#inUse{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 0 18px;font-size:13px}
+#inUse button{color:#1b6756}
+#toc,#shoot,#growthPreview,#funnel{max-height:54vh;overflow:auto;overflow-wrap:anywhere}
+#toc small{display:block;margin:13px 0 5px}
+#toc button{display:block;text-align:left;padding:7px 0;width:100%;font-size:14px}
+.live,.indexAside{position:sticky;top:14px;min-width:0}
+#methods h2+p{margin-bottom:12px}
+#methods label{line-height:1.5}
+#methods input[type=range]{padding:0;accent-color:#ec522b;margin:14px 0}
+#methods input:invalid{border-color:#de4b1c}
+#methods output{color:#b93614;float:right}
+.plot{position:relative;isolation:isolate;margin:40px 12px 45px 10px;aspect-ratio:1.35;border:1px solid #cad8d0;background:linear-gradient(#d1ded6 1px,transparent 1px),linear-gradient(90deg,#d1ded6 1px,transparent 1px),radial-gradient(ellipse at left bottom,#c1ebd6 0 30%,#eff7eb 30% 50%,#fff2de 50% 75%,#ffe5dc 75%);background-size:25% 25%,25% 25%,cover}
+.plot span,.plot b,.plot small{position:absolute;font-size:12px;font-weight:500}
+.plot span{top:-25px}.plot b{right:0;bottom:-26px}.plot small{bottom:-26px}
+.plot i{position:absolute;width:17px;height:17px;border-radius:50%;background:#183b33;border:3px solid #fff;box-shadow:0 0 0 2px #17382f;transform:translate(-50%,50%)}
+#radarChart{display:block;width:100%;max-height:360px}
+#rating input{min-width:48px;max-width:95px;font-size:14px;padding:5px}
+#rating th,#rating td{padding:8px}
+#rating small{display:inline-block;width:66px}
+#swatch{display:flex;gap:5px;margin-top:14px}
+#swatch span{flex:1;text-align:center;font:12px monospace;color:#54635d;border-top:20px solid;padding-top:5px}
+#methods details{margin:20px 0 0}
+.tasks label{display:flex;align-items:baseline;gap:9px;margin:10px 0;font-weight:500}
+.tasks input{width:16px;flex:none;accent-color:#1e6657}
+#methods .note,#methods .hint,#growthPreview p,#shoot p{white-space:pre-line;overflow-wrap:anywhere}
+#growthPreview p,#shoot p{margin:0;padding:12px 0;border-bottom:1px solid #edf0ec;color:#374f46}
+#pane-diagnose h3{margin:21px 0 2px}
+#pane-diagnose h3+p{margin:3px 0}
+.metricGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.metricGrid label{margin-top:7px}
+.measure{padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);font-size:14px;position:relative}
+.measure i{position:absolute;bottom:0;height:3px;border-radius:4px;background:#389679}
+.error{color:#ae3619}
+@media(max-width:1000px){
+ #books{grid-template-columns:repeat(2,1fr)}
+ .metricGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .practiceTabs{gap:2px 14px}
+ .motives button{font-size:13px;gap:3px}
+}
+@media(max-width:740px){
+ .indexAside,.live{position:static}
+ .practiceHead{margin:21px 0 14px}
+ .practiceTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .practiceTabs a{text-align:center;font-size:14px;padding:8px 0}
+ .deepLinks{gap:9px 14px}
+ #books{gap:7px}
+ #books button{padding:10px;display:block}
+ #books span{display:none}
+ #books small{font-size:11px}
+ #books strong{display:block;font-size:14px}
+ #methodList{padding:12px}
+ #findMethod{flex-basis:100%}
+ #pane-methods .split{display:flex;flex-direction:column-reverse;align-items:stretch;gap:0}
+ .indexAside article:last-child,.indexAside h3{display:none}
+ .indexAside article{padding:8px 12px}
+ #toc{display:flex;gap:10px;overflow:auto}
+ #toc button{width:auto;white-space:nowrap;padding:5px 0;font-size:13px}
+ #toc small{display:none}
+ #rating small{display:block;width:auto;font-size:11px}
+ #rating td,#rating th{padding:6px 3px;font-size:13px}
+ #rating input{min-width:34px;padding:4px}
+ #rating th:first-child{min-width:85px}
+ #funnel,#growthPreview,#shoot{max-height:none}
+ #methods .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #methods .fields input{padding:10px 6px}
+ .motives button{font-size:13px}
+}
+#milestones{margin-top:18px}
+#cuePoints{gap:6px;margin-top:10px}
+#cuePoints button,#logCue{padding:6px 10px;font-size:13px}
+#cuePoints [aria-pressed=true]{background:#1d4236;color:white}
+#logCue{margin-top:10px}
+#previewDetails,#activeSettings{overflow-wrap:anywhere}
+#inUse{max-height:160px;overflow:auto}
+#inUse button{overflow-wrap:anywhere}
+@media(min-width:741px) and (max-width:830px){.motives svg{display:none}}

@@ -14,7 +14,7 @@ for(const [source,title,usage,slug] of inspirations){
 }
 
 const motives = [
- {name:'放松',desc:'逃离日常，享受解压反馈',cue:'先给一个干净利落的动作，让观众听见反馈。',line:'听，这一下刚刚好。',payoff:'保留完整的变化和原声，最后一拍让画面静下来。',cta:'来，轻松玩一局。',icon:'M3 12c6 0 6-8 12-8h6c0 10-5 16-12 16a6 6 0 0 1-6-8ZM3 21l13-12'},
+ {name:'逃避现实',desc:'寻求刺激或解决问题',cue:'让观众在惊险的一瞬或一个谜题里暂时忘掉日常。',line:'差一点！你看出办法了吗？',payoff:'揭开谜底或重放化险为夷的瞬间，保留游戏原声。',cta:'来，挑战一局。',icon:'M3 12c6 0 6-8 12-8h6c0 10-5 16-12 16a6 6 0 0 1-6-8ZM3 21l13-12'},
  {name:'社交',desc:'想合作，也想赢过朋友',cue:'让两个人对同一步操作给出不同判断。',line:'我和朋友选得完全不一样。',payoff:'重放关键一手，切到朋友看到结果的反应。',cta:'换你和朋友比一比。',icon:'M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM2 20a8 6 0 0 1 16 0M17 4a4 4 0 0 1 0 8m1 3q4 1 4 5'},
  {name:'精通',desc:'练会技巧，挑战更好成绩',cue:'停在决定成败的那一步，让玩家先猜解法。',line:'差的就是这一步。',payoff:'慢放决定成败的操作，用箭头标出时机或位置。',cta:'这一关，你能一次过吗？',icon:'M20 12a8 8 0 1 1-8-8m4 8a4 4 0 1 1-4-4m0 4L22 2m-5 5V3m0 4h4'},
  {name:'管理',desc:'权衡投入，优化资源分配',cue:'把有限的资源和目标放在同一画面里。',line:'这点资源，怎么用才够？',payoff:'并排显示投入与收益，圈出省下的时间、步数或资源。',cta:'来试试你的分配方案。',icon:'M3 7l9-4 9 4-9 4-9-4Zm0 5 9 4 9-4M3 17l9 4 9-4'},
@@ -111,6 +111,7 @@ function refreshPreview(){
  for(const [k,v] of [['0–3 秒 · 开场',treatment.open+hooks[0]],['玩家动机',motive.cue],['操作反馈',motive.payoff],['投放设定',channel.name+' · '+model.name]]){
   preview.append(el('small',k),el('p',v))
  }
+ window.practice?.preview();
 }
 $('motive').selectedIndex=2;
 refreshPreview();
@@ -156,6 +157,7 @@ function generate(){
  steps.push('',d===15?'9–13 秒  /  反馈':'21–27 秒  /  反馈',motive.payoff,model.cue,
   '',d===15?'13–15 秒  /  尾板':'27–30 秒  /  尾板',game+' · '+motive.cta,
   '','制作备注 · '+channel.cue,'测试建议 · 固定主体与尾板，只替换开场。'+model.metric);
+ if(window.practice)window.practice.amend(steps);
  $('draft').value=steps.join('\n');
  $('draft').scrollTop=0
 }
