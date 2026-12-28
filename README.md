@@ -8,3 +8,13 @@
 - 历史投放样本选自 [slg-material-crawler](https://github.com/729374463c-code/slg-material-crawler/tree/153418e1109dbb5e9bc8c81b83d593b3485aeec2)，仅保留统计字段和平台详情链接，见 [MIT 许可](public/LICENSE-samples.txt)。估算指标分平台展示，不能推算实际转化。
 - 脚本是基于模板的草案，需按游戏实际内容修改。未接入第三方付费接口或模型。
 - 在站点目录下启动任意静态 HTTP 服务并将 public 设为根目录即可预览。
+
+## 工具库
+
+打开 [工具库](https://mengpingchen954-ops.github.io/game-ad-studio/#library) 即可使用 13 个站内入口。各入口实现可在浏览器或定时构建中处理的功能。上游完整的采集服务、私有数据接口与 AI 模型未部署。
+ 
+- 每 4 小时尝试获取 6 个地区的 [Google Trends 公开热搜](https://trends.google.com/trending)。失败时使用仓库里的快照，页面标明获取时间。
+- Meta 对比支持 MetaAdsCollector 导出的 CSV、JSON、JSONL，按广告 ID 去重。TikTok 支持 Top Ads 的 data.materials 或平铺导出。需要自备合法导出的数据。两个入口均只读取本地文件。
+- 文案分类改编自 [Meta Ads Scraper](https://github.com/athm793/meta-ads-scraper/blob/737feeed5e86b9821dcf57129668a72b38876ca9/src/lib/hooks.ts)，保留英文分类规则并补充中文规则。见 [许可](public/LICENSE-hooks.txt) 与 [版权声明](public/NOTICE.txt)。
+- 视频分析、双片对比基于本地画面抽样，显示色彩、亮度、相邻采样差异及代表帧。事件时间线由用户标注。刷新前请导出需要的内容。
+- 在竞品页选择记录，在调研报告页补充结论后可下载 Markdown。分镜或拆解笔记可用于生成 A/B 测试计划。

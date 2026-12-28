@@ -25,6 +25,8 @@ jobs:
           persist-credentials: false
       - name: Refresh public topics
         run: node refresh.mjs
+      - name: Update Google Trends regions
+        run: python3 trends.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public

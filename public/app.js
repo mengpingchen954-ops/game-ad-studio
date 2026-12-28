@@ -11,10 +11,10 @@ function switcher(id,labels,cb){
  root.firstChild.click()
 }
 function route(){
- const tab=document.querySelector('section[id="'+(['ads','script','video','metrics','library'].includes(location.hash.slice(1))?location.hash.slice(1):'home')+'"]');
+ const tab=document.querySelector('section[id="'+(['ads','script','video','metrics','library','watch','tiktok','hooklab','plan','inspect','duo','report','timeline','global'].includes(location.hash.slice(1))?location.hash.slice(1):'home')+'"]');
  document.querySelectorAll('section').forEach(s=>s.hidden=s!==tab);
- document.querySelectorAll('nav a').forEach(a=>{a.classList.toggle('active',a.hash==='#'+tab.id);if(a.classList.contains('active')){document.title=a.textContent+' · 游戏广告策划台';a.parentElement.scrollLeft=a.offsetLeft-a.parentElement.offsetLeft-14}});
- if(tab.id!=='video')$('player').pause();window.scrollTo(0,0)
+ document.querySelectorAll('nav a').forEach(a=>{a.classList.toggle('active',a.hash==='#'+(tab.classList.contains('workspace')?'library':tab.id));if(a.classList.contains('active')){document.title=a.textContent+' · 游戏广告策划台';a.parentElement.scrollLeft=a.offsetLeft-a.parentElement.offsetLeft-14}});
+ document.querySelectorAll('video').forEach(video=>{if(!tab.contains(video))video.pause()});window.scrollTo(0,0)
 }
 window.onhashchange=route;route();
 async function read(file,id,cb){
@@ -40,17 +40,17 @@ read('feed','topics',feeds=>{
  switcher('platforms',feeds.map(f=>f.label),i=>{current=i;show()});$('keyword').oninput=show;
  $('idea').oninput=show;
 });
-read('projects','projects',data=>{
- data.forEach(p=>{const card=el('article');card.append(el('small',p.n+' / '+p.name),el('h3',p.title),el('p',p.desc),link('查看上游项目 ↗',p.href));$('projects').append(card)})
-});
+
 read('samples','samples',data=>{
  let source;const platforms=['ADXray','广大大'];
  function show(){
   const q=$('filter').value.trim().toLowerCase(),k=+$('sort').value;
   const rows=data.filter(r=>r[0]===source&&(r[1]+' '+r[2]).toLowerCase().includes(q)).sort((a,b)=>(k===5?1:-1)*(a[k]-b[k]));
+  $('exportSamples').disabled=!rows.length;
+  $('exportSamples').onclick=()=>downloadRows('竞品样本', [['平台','游戏','媒体','曝光估值（次）','投放天数','时长（秒）','详情'],...rows]);
   $('count').textContent=rows.length+' 条记录';$('samples').replaceChildren();
   rows.forEach(([,product,media,num,days,len,url])=>{const tr=el('tr');for(const text of [product,media,num.toLocaleString('zh-CN')+' 次',days+' 天',Math.round(len)+' 秒'])tr.append(el('td',text));
-  const td=el('td');td.append(link('平台详情 ↗',url));tr.append(td);$('samples').append(tr)})
+  const td=el('td');td.append(link('平台详情 ↗',url));tr.append(td);const addCase=el('button','加入报告');addCase.onclick=()=>{collect([source,product,media,num,days,len,url]);addCase.textContent='已加入'};td.append(' ',addCase);$('samples').append(tr)})
  }
  switcher('sources',platforms,i=>{source=platforms[i];show()});$('filter').oninput=show;$('sort').onchange=show
 });
@@ -82,7 +82,7 @@ $('file').onchange=()=>{
  const f=$('file').files[0];if(!f)return;lock(true);$('gallery').replaceChildren();$('state').textContent='正在读取…';
  if(mediaURL)URL.revokeObjectURL(mediaURL);mediaURL=URL.createObjectURL(f);v.src=mediaURL;
 };
-v.onloadeddata=()=>{lock(false);$('state').textContent='视频长度 '+v.duration.toFixed(1)+' 秒'};
+v.onloadeddata=()=>{if(!v.videoWidth||!v.videoHeight){lock(true);$('state').textContent='未检测到可解码的视频画面，请使用 H.264 MP4 或 WebM。';return}lock(false);$('state').textContent='视频长度 '+v.duration.toFixed(1)+' 秒'};
 v.onerror=()=>{lock(true);$('state').textContent='无法解码，请尝试 H.264 MP4 视频。'};
 function imageFrame(){
  const c=el('canvas'),scale=Math.min(1,1600/Math.max(v.videoWidth,v.videoHeight));c.width=v.videoWidth*scale;c.height=v.videoHeight*scale;c.getContext('2d').drawImage(v,0,0,c.width,c.height);
@@ -129,3 +129,4 @@ $('csv').onclick=()=>{
  return '"'+val.replaceAll('"','""')+'"'
  }).join(',')).join('\r\n');download('素材复盘.csv',csv,'text/csv;charset=utf-8')
 };
+
