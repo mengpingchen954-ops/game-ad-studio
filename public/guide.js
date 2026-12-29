@@ -83,7 +83,7 @@ for(const [field,ids] of Object.entries(mirrors)){
   refreshPreview()
  })
 }
-for(const id of [...Object.keys(formOptions),'benefit','topic'])$(id).addEventListener('input',refreshPreview);
+for(const id of [...Object.keys(formOptions),'benefit','topic','assetGroup','guidePersona','guideExclude'])$(id).addEventListener('input',refreshPreview);
 function concept(){
  const [base,q,r,t,action]=genres[$('category').value];
  const feature=$('benefit').value.trim(),skill=feature||base;
@@ -91,6 +91,10 @@ function concept(){
  const hooks=feature?['「'+skill+'」你会先做哪一步？','展示「'+skill+'」中最容易出错的一步。','先看「'+skill+'」完成后的画面，倒回操作前。']:[q,r,t];
  return {skill,motive,treatment,model,channel,hooks,action:feature?'从初始状态开始，跟随一次关键输入，保持操作位置可见':action}
 }
+function assetTags(){
+ return [$('assetGroup').value.trim(),$('category').value,$('motive').value,$('treatment').value,$('channel').value,$('duration').value+' 秒'].filter(Boolean).join(' / ')
+}
+$('duration').addEventListener('input',refreshPreview);
 function refreshPreview(){
  for(const [field,ids] of Object.entries(mirrors)){
   for(const id of ids)if($(id).value!==$(field).value)$(id).value=$(field).value
@@ -106,9 +110,12 @@ function refreshPreview(){
  $('modelCue').textContent=model.cue;
  $('channelCue').textContent=channel.cue;
  $('measureCue').textContent=model.name+' · '+model.metric;
+ const audience=[$('guidePersona').value.trim(),$('guideExclude').value.trim()&&'排除'+$('guideExclude').value.trim()].filter(Boolean).join(' · ');
+ $('assetTags').textContent=assetTags();
+ $('testPair').textContent=(audience||'在「匹配受众」填写目标人群')+' ｜ '+assetTags();
  const preview=$('previewText');
  preview.replaceChildren(el('b',motive.name+'  /  '+treatment.name,'mode'),el('h3',skill));
- for(const [k,v] of [['0–3 秒 · 开场',treatment.open+hooks[0]],['玩家动机',motive.cue],['操作反馈',motive.payoff],['投放设定',channel.name+' · '+model.name]]){
+ for(const [k,v] of [['0–3 秒 · 开场',treatment.open+hooks[0]],...(audience?[['人群设定',audience]]:[]),['玩家动机',motive.cue],['操作反馈',motive.payoff],['投放设定',channel.name+' · '+model.name]]){
   preview.append(el('small',k),el('p',v))
  }
  window.practice?.preview();
@@ -148,7 +155,7 @@ function generate(){
  const topic=$('topic').value.trim(),game=$('game').value.trim()||'你的游戏',d=+$('duration').value;
  const steps=[
   game+' ｜ '+d+' 秒广告 · '+['选择题','危机','结果前置'][version],
-  [skill,motive.name,treatment.name,channel.name,model.name].join(' · ')];
+  skill+' · '+model.name,'素材标签 · '+assetTags()];
  if(topic)steps.push('灵感：'+topic.replace(/\s+/g,' '));
  steps.push('','0–3 秒  /  开场',treatment.open+hooks[version]+(/[。？！]$/.test(hooks[version])?'':'。'),'口播备选：「'+motive.line+'」');
  if(topic)steps.push('提取「'+topic.replace(/\s+/g,' ')+'」里的一个动作或情绪，用游戏内场景重现。');

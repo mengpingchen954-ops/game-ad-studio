@@ -19,6 +19,28 @@ const server=http.createServer((request,response)=>{
   page.on('pageerror',e=>errors.push(e.message));
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
   const url=process.argv[2]||'http://127.0.0.1:'+server.address().port+'/';
+  await page.goto(url+'#guide');
+  await page.click('.platforms summary');
+  assert(await page.isVisible('.platforms dl'));
+  await page.click('#stages button:nth-child(2)');
+  await page.fill('#guidePersona','合成解谜玩家');
+  await page.fill('#guideExclude','已安装玩家');
+  assert.equal(await page.inputValue('#persona'),'合成解谜玩家');
+  await page.click('#nextStep');
+  await page.fill('#assetGroup','搭桥01');
+  await page.click('#treatments button:nth-child(2)');
+  await page.click('#nextStep');
+  assert.match(await page.innerText('#testPair'),/合成解谜玩家.*已安装玩家.*搭桥01.*单步挑战/);
+  await page.click('#useGuide');
+  await page.click('#draftPlan');
+  await page.click('#makePlan');
+  const plan=await page.inputValue('#planText');
+  for(const token of ['合成解谜玩家','排除人群 · 已安装玩家','搭桥01','单步挑战'])assert(plan.includes(token),token);
+  await page.goto(url+'#growth');
+  await page.fill('#excludedPlayers','已回流玩家');
+  assert.equal(await page.inputValue('#guideExclude'),'已回流玩家');
+  assert.deepEqual(errors,[]);
+  console.log('Guide: audience, asset tags, draft and test plan passed');
   await page.goto(url+'#methods');
   await page.click('#allMethods',{timeout:10000});
   const result=await page.evaluate(async()=>{

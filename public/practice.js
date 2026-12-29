@@ -307,7 +307,7 @@ const practiceKit=(()=>{
  const goalNames=['曝光扩量','安装激活','注册','首充','复付','召回'];
  pane('growth').innerHTML=`<div class="split"><div>
  <article><h2>画像、渠道与预算</h2><p>比较同一市场的可比版位，先验证付费和留存假设。金额用同一币种。</p>
- <div class="fields">${field('market','地区 / 语言','巴西 · 葡萄牙语') }${field('persona','核心用户画像','兴趣、年龄段、付费意愿') }
+ <div class="fields">${field('market','地区 / 语言','巴西 · 葡萄牙语') }${field('persona','核心用户画像','兴趣、年龄段、付费意愿') }${field('excludedPlayers','排除人群','例如，已安装本游戏的玩家')}
  ${field('occasion','生活场景','通勤时单手玩一局')}${field('sessionTime','一局时长与门槛','单局约 3 分钟，单指操作')}
  ${choose('media','投放平台',media)}${choose('target','投放目标',goalNames)}
  ${num('budget','测试预算','总额') }${num('days','投放天数','3')}
@@ -345,7 +345,7 @@ const practiceKit=(()=>{
   const rec=pick('preference',['先给可解的难题','放大图鉴最后一个空位','给出名次和分差','展示成长前后','展示同一空间的两种风格','展示互补分工']);
   const name=val('appTitle')||val('game');
   return [
-   note('市场与玩家',valList(['market','persona','occasion','sessionTime'])),
+   note('市场与玩家',valList(['market','persona','occasion','sessionTime'])),note('排除人群',val('excludedPlayers')),
    note(opt('media'),pick('media',mediaTips)),note(opt('target'),bid),
    daily&&alloc,note('归因周期',val('windowDays')),
    note('行为',valList(['clickPath','sessionLen','activeHours'])),note('预测',val('predicted')),note('推荐',rec&&rec+'，与原版同期测试。'),note('验证',val('actual')),
@@ -386,7 +386,7 @@ const practiceKit=(()=>{
   const end=val('plot3')||val('cta');
   if(end)steps[steps.findIndex(s=>s.endsWith(' /  尾板'))+1]=(val('game')||'你的游戏')+' · '+end;
   insert('尾板',[paid&&note('福利条件',val('light')),note('互动与交付',pick('fileFormat',formatTips))]);
-  const extras=[note('核心与支线',valList(['coreLoop','sideLoop'])),note('体验联想',val('association')),note('投放目标',opt('target')),note('调色',pick('palette',palettes)?.[1]),note('受众与市场',valList(['market','persona','occasion'])),note('声音与节奏',valList(['voice','music','beat','sound','rhythm'])),note('演员 / 品牌 / 光效',valList(['actor','font','effects'])),note('渠道',pick('media',mediaTips)),note('变现参考',$('ratioLabel').textContent+' · '+$('focusRevenue').textContent),note('拍摄依据',val('evidence'))];
+  const extras=[note('核心与支线',valList(['coreLoop','sideLoop'])),note('体验联想',val('association')),note('投放目标',opt('target')),note('调色',pick('palette',palettes)?.[1]),note('受众与市场',valList(['market','persona','occasion'])),note('排除人群',val('excludedPlayers')),note('声音与节奏',valList(['voice','music','beat','sound','rhythm'])),note('演员 / 品牌 / 光效',valList(['actor','font','effects'])),note('渠道',pick('media',mediaTips)),note('变现参考',$('ratioLabel').textContent+' · '+$('focusRevenue').textContent),note('拍摄依据',val('evidence'))];
   if(+val('deviation')||+val('visual'))extras.push($('warning').textContent);
   steps.push(...extras.filter(Boolean),...saved().map(s=>'选用方法 · '+s.title+' — '+s.how))
  }
@@ -397,8 +397,8 @@ const practiceKit=(()=>{
   return ['## 验收清单',checked('reviewArt'),checked('eventsAudit'),checked('storeAudit')].join('\n')
  }
  function brief(){
-  const {skill,motive,treatment,channel,model}=concept();
-  return ['# '+(val('game')||'游戏广告')+' · 策划案',lines([note('主题',val('topic')),skill,[motive.name,treatment.name,channel.name,model.name].join(' / ')]),
+  const {skill,model}=concept();
+  return ['# '+(val('game')||'游戏广告')+' · 策划案',lines([note('主题',val('topic')),skill,model.name,'素材标签 · '+assetTags()]),
    '## 体验提炼',lines(['fresh','often','peak','symbol','association','proof','coreLoop','sideLoop'].map((id,i)=>note(['新','常','峰','符号','联想','证据','核心','非核心'][i],val(id)))),
    lines([opt('joy'),opt('speed'),opt('bridge'),$('speedInfo').textContent, $('bridgeInfo').textContent]),
    '玩法偏离 '+$('dx').textContent+' / 视觉包装 '+$('dy').textContent+' · '+$('warning').textContent,
@@ -412,6 +412,10 @@ const practiceKit=(()=>{
  function connect(){
   for(const key of tabs.slice(1)){
    const ctx=el('div',null,'note context');ctx.id='context-'+key;ctx.hidden=true;pane(key).prepend(ctx)
+  }
+  for(const [guide,growth] of [['guidePersona','persona'],['guideExclude','excludedPlayers']]){
+   $(guide).addEventListener('input',()=>{$(growth).value=$(guide).value});
+   $(growth).addEventListener('input',()=>{$(guide).value=$(growth).value;refreshPreview()})
   }
   root.addEventListener('input',e=>{
    const id=e.target.id;

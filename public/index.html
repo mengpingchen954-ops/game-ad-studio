@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>灵感雷达 · 游戏广告策划台</title>
-<meta name="referrer" content="no-referrer"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="tools.css?v=5"><link rel="stylesheet" href="ads.css"><link rel="stylesheet" href="guide.css?v=2"><link rel="stylesheet" href="practice.css?v=1"><link rel="icon" href="mark.svg"></head>
+<meta name="referrer" content="no-referrer"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="tools.css?v=5"><link rel="stylesheet" href="ads.css"><link rel="stylesheet" href="guide.css?v=3"><link rel="stylesheet" href="practice.css?v=1"><link rel="icon" href="mark.svg"></head>
 <body>
 <header><div class="wrap"><a class="logo" href="#home"><img src="mark.svg" width="36" height="36">游戏广告策划台</a><nav>
 <a href="#home">灵感雷达</a><a href="#guide">创意指南</a><a href="#methods">方法库</a><a href="#ads">竞品调研</a><a href="#script">脚本分镜</a><a href="#video">视频拆解</a><a href="#metrics">投放复盘</a><a href="#library">工具库</a>
@@ -26,10 +26,24 @@
 </div></section>
 <section id="methods" hidden></section>
 <section id="guide" hidden>
-<h1>创意指南</h1><p>从一个真实玩法出发，选出想打动的玩家，再设计前三秒。每一步都能预览，也可以直接生成分镜。</p>
+<h1>创意指南</h1><p>先选一个真实玩法，再想清楚广告给谁看、前三秒拍什么。把人群和素材一起写进分镜，方便投放后对照。</p>
 <div class="deepLinks"><a href="#methods">逐篇查看方法 →</a><a href="#experience">新常峰与包装</a><a href="#audience">12 项动机评分</a><a href="#design">四大调与剧情</a><a href="#growth">获客与召回</a><a href="#diagnose">漏斗诊断</a></div>
 <div class="split">
 <div>
+<details class="platforms">
+<summary>DMP 选人群，CMP 管素材，DSP 买广告位</summary>
+<p>以一条 15 秒的搭桥广告为例，目标是让更多新玩家安装游戏。</p>
+<dl>
+<dt>DMP · 数据管理平台<small>Data Management Platform</small></dt>
+<dd>用合规取得的行为数据和兴趣标签划分人群。选出对合成解谜感兴趣的人，排除已安装玩家。平台支持时，也可用高留存玩家作种子，另建相似人群。</dd>
+<dt>CMP · 创意管理平台<small>Creative Management Platform</small></dt>
+<dd>给录屏、文案和成片打标签，按模板制作多个版本。A 版先问「还差半格，怎么过桥？」B 版先放过桥画面。前三秒过后，两版共用同一段实机和结尾。</dd>
+<dt>DSP · 需求方平台<small>Demand-Side Platform</small></dt>
+<dd>设置预算、版位和出价，购买广告展示机会。用平台的实验工具把同一目标人群随机分成两组，分别投放 A、B 版，按素材编号匹配安装和留存数据。</dd>
+</dl>
+<p>在隐私设置里，CMP 也可指用户同意管理平台（Consent Management Platform），负责记录和管理用户的授权选择。</p>
+<small>可用标签、相似人群和实验功能以投放平台为准。这里只做策划，不创建人群包，不上传素材，也不购买广告。</small>
+</details>
 <article id="workbook">
 <button id="jumpPreview">查看当前创意预览 ↓</button>
 <div class="stages" id="stages" role="group" aria-label="策划步骤"></div>
@@ -42,8 +56,13 @@
 <div class="note"><b>按反馈速度剪镜头</b><p id="pacing"></p></div>
 </div>
 <div hidden>
-<h2>玩家为什么愿意试一局？</h2>
-<p>按出现频率和重要性给玩法排序，先选一个主要动机。核对手头的录屏、出镜授权和投放版位。</p>
+<h2>这条广告要给谁看？</h2>
+<p>DMP 用标签和行为记录筛选人群。拉新时排除已安装玩家，召回时写清多久没登录、哪些人已经回流。只填群体特征，不填个人信息。</p>
+<div class="fields"><label>目标人群（选填）<input id="guidePersona" maxlength="150" placeholder="例如，喜欢合成解谜的玩家"></label>
+<label>排除人群（选填）<input id="guideExclude" maxlength="150" placeholder="例如，已安装本游戏的玩家"></label></div>
+<p class="hint">与「获客与召回」同步。玩家动机是待验证的猜想，不能直接从兴趣标签推断。</p>
+<h3>玩家为什么愿意试一局？</h3>
+<p>选一个最想验证的动机。例如，同样是搭桥，想练技巧的人可能关心最少步数，喜欢探索的人可能更想看桥对面。</p>
 <div id="why" class="choices"></div><a class="deeper" href="#audience">细分 12 项动机，给机制打分 →</a>
 <div class="fields"><label>变现方式<select id="guideModel"></select></label><label>投放渠道<select id="guideChannel"></select></label></div>
 <div class="note"><b>素材与渠道</b><p id="channelCue"></p><p id="modelCue"></p></div>
@@ -53,6 +72,10 @@
 <p>先用观众熟悉的动作吸引注意，再给核心玩家看决定成败的操作。以下十种手法均以真实玩法为准。</p>
 <div id="treatments" class="choices"></div><a class="deeper" href="#design">搭配元素、色彩、构图、文案和剧情 →</a>
 <div class="note"><b>拍摄示例</b><p id="example"></p></div>
+<h3>CMP · 怎样找回这条素材？</h3>
+<p>把同一批素材放在一起，记录品类、动机、手法和渠道。导出成片时再加上开场版本，例如「搭桥01_A_提问」和「搭桥01_B_结果前置」。</p>
+<label>素材组名（选填）<input id="assetGroup" maxlength="60" placeholder="例如，搭桥01"></label>
+<div class="note"><b>当前素材标签</b><p id="assetTags" aria-live="polite"></p></div>
 <details open><summary>画面与文案自检 · 四大调</summary>
 <ul class="review"><li><b>元素</b>　只留一个操作目标，奖励和数值都能在游戏里核实吗？</li>
 <li><b>色彩</b>　主色沿用游戏画面，关键道具与背景的明暗差够吗？</li>
@@ -62,6 +85,14 @@
 <div hidden>
 <h2>下一版只改哪一处？</h2>
 <p>先固定市场、版位、受众和归因窗口。给每个版本记下假设，等样本充足再决定是否继续投放。</p>
+<div class="note"><b>本轮人群与素材</b><p id="testPair"></p></div>
+<details class="caseStudy"><summary>搭桥案例 · 点击率高，安装就更便宜吗？</summary>
+<p>假设两版各曝光 10,000 次，各花费 600 元，只改前三秒。下面是演示数据。</p>
+<div class="table"><table><thead><tr><th>开场</th><th>点击</th><th>安装</th><th>单次安装成本</th></tr></thead>
+<tbody><tr><th>提问 A</th><td>200</td><td>40</td><td>15 元</td></tr>
+<tr><th>先看结果 B</th><td>300</td><td>30</td><td>20 元</td></tr></tbody></table></div>
+<p>B 的点击率更高（3% 对 2%），但点击后安装率只有 A 的一半（10% 对 20%）。这批数据里，A 每次安装少花 5 元。先核对 B 的首镜与商店页是否一致，再看同批玩家的第 7 日留存。</p>
+<p>按人群和素材编号记录测试结果。若下一轮要测相似人群，沿用同一条素材，单独比较人群表现。</p></details>
 <div class="note"><b>本轮观察指标</b><p id="measureCue"></p></div><div class="line"><a href="#growth">制定获客与召回方案 →</a><a href="#diagnose">计算 eCPM 与分段指标 →</a></div>
 <ul class="review">
 <li><b>玩家</b>　找目标玩家复述首镜。如果说不出目标，删掉无关角色，保留一个动词。</li>
@@ -177,5 +208,5 @@
 <article><h2>事件时间线</h2><p>点击时间回看画面。更换视频前请先导出记录。</p><div id="events"></div><button id="exportTime" disabled>下载事件表 ↓</button></article></div></section>
 
 <footer>游戏广告策划台　/　输入内容和本地视频不上传。刷新页面前请下载需要保留的内容。</footer>
-</main><script src="hooks.js"></script><script src="app.js?v=5"></script><script src="guide.js?v=2"></script><script src="tools.js?v=5"></script><script src="ads.js"></script><script src="recipes.js?v=1"></script><script src="practice.js?v=1"></script><script src="analysis.js?v=1"></script></body></html>
+</main><script src="hooks.js"></script><script src="app.js?v=5"></script><script src="guide.js?v=3"></script><script src="tools.js?v=5"></script><script src="ads.js"></script><script src="recipes.js?v=1"></script><script src="practice.js?v=2"></script><script src="analysis.js?v=1"></script></body></html>
 
