@@ -1,13 +1,13 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>灵感雷达 · 游戏广告策划台</title>
-<meta name="referrer" content="no-referrer"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="tools.css"><link rel="stylesheet" href="guide.css?v=2"><link rel="stylesheet" href="practice.css?v=1"><link rel="icon" href="mark.svg"></head>
+<meta name="referrer" content="no-referrer"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="tools.css?v=5"><link rel="stylesheet" href="ads.css"><link rel="stylesheet" href="guide.css?v=2"><link rel="stylesheet" href="practice.css?v=1"><link rel="icon" href="mark.svg"></head>
 <body>
 <header><div class="wrap"><a class="logo" href="#home"><img src="mark.svg" width="36" height="36">游戏广告策划台</a><nav>
 <a href="#home">灵感雷达</a><a href="#guide">创意指南</a><a href="#methods">方法库</a><a href="#ads">竞品调研</a><a href="#script">脚本分镜</a><a href="#video">视频拆解</a><a href="#metrics">投放复盘</a><a href="#library">工具库</a>
 </nav></div></header>
 <main class="wrap">
 <section id="home">
-<div class="hero"><div><div class="eyebrow"><i></i> TREND RADAR</div><h1>今天，从哪个热点开始？</h1><p>从热榜选题，或从玩家的动机出发，写一条游戏广告。</p><a class="methodEntry" href="#methods">六篇实战方法库　<span id="entryCount"></span> ↗</a></div><img src="radar.svg" alt=""></div>
+<div class="hero"><div><div class="eyebrow"><i></i> TREND RADAR</div><h1>今天，从哪个热点开始？</h1><p>从热榜选题，或从玩家的动机出发，写一条游戏广告。</p><a class="methodEntry" href="#ads">广大大历史素材　100 条 →</a>　<a class="methodEntry" href="#methods">六篇实战方法库　<span id="entryCount"></span> ↗</a></div><img src="radar.svg" alt=""></div>
 <div class="split">
 <article><div class="line"><h2>平台热榜</h2><small id="stamp"></small></div>
 <div class="line filters"><div class="switch" id="platforms"></div><input id="keyword" type="search" placeholder="搜索当前热榜" aria-label="搜索当前热榜"></div>
@@ -22,7 +22,7 @@
 <div class="motives" id="homeMotives" role="group" aria-label="玩家动机"></div>
 <p class="hint" id="homeCue" aria-live="polite"></p>
 <button id="start" class="primary full">生成分镜草稿　→</button>
-</article><article class="short"><h3>常用入口</h3><a href="#ads">查看竞品投放样本 <b>↗</b></a><a href="#video">从视频提取关键帧 <b>↗</b></a><a href="#library">浏览 13 个开源与研究项目 <b>↗</b></a></article></aside>
+</article><article class="short"><h3>常用入口</h3><a href="#ads">筛选竞品素材与创意标签 <b>↗</b></a><a href="#video">从视频提取关键帧 <b>↗</b></a><a href="#library">浏览 13 个开源与研究项目 <b>↗</b></a></article></aside>
 </div></section>
 <section id="methods" hidden></section>
 <section id="guide" hidden>
@@ -84,13 +84,36 @@
 <small>生成时将替换现有草稿。</small>
 </article></aside>
 </div></section>
-<section id="ads" hidden><h1>竞品调研</h1><p><a href="#audience">对照竞品动机 →</a>　按产品或媒体筛选历史投放记录，也可以前往广告平台查看当前素材。</p>
+<section id="ads" hidden>
+<div class="line adHeading"><h1>竞品调研</h1><div class="actions"><a href="#audience">对照竞品动机</a><a href="https://guangdada.net/modules/creative/display-ads" target="_blank" rel="noopener">广大大素材库 ↗</a><a class="launch" href="#report">调研报告 · <span id="reportCount">0</span> →</a></div></div>
+<article class="adFilters">
+<div class="line"><div class="switch" id="sources"></div><input type="search" id="filter" aria-label="搜索游戏、渠道、地区或标签" placeholder="搜索游戏、渠道、标签，空格组合关键词"><button id="toggleAds" aria-controls="adOptions" aria-expanded="false">筛选</button><button id="resetAds">重置筛选</button></div>
+<div id="adOptions"><div class="adFields">
+<label>游戏<select id="adGame"></select></label>
+<label>渠道<select id="adMedia"></select></label>
+<label>国家或地区<select id="adRegion"></select></label>
+<label>开头钩子<select id="adHook"></select></label>
+<label>视频时长<select id="adLength"><option value="">不限时长</option><option value="15">≤ 15 秒</option><option value="30">15 秒以上至 30 秒</option><option value="60">30 秒以上至 60 秒</option><option value="long">超过 60 秒</option></select></label>
+<label>投放天数<select id="adDays"><option value="">不限天数</option><option value="30">至少 30 天</option><option value="90">至少 90 天</option><option value="180">至少 180 天</option><option value="365">至少 365 天</option></select></label>
+</div>
+<div class="line adQuick"><div class="actions"><b>快速筛选</b><button id="adMillion">曝光 ≥ 100 万</button><button id="adLong">≥ 90 天且 ≤ 30 秒</button><button id="adTagged">有玩法标签</button><button id="inReport">已加入报告</button></div></div></div>
+</article>
+<article class="adResults">
+<div class="line"><div class="actions"><h2>广告素材</h2><small>2026 年 8 月历史样本</small><small id="count" role="status"></small></div>
+<div class="actions"><select id="sort" aria-label="素材排序"><option value="3">曝光估值从高到低</option><option value="4">投放天数从高到低</option><option value="5">视频时长从短到长</option><option value="last">最后发现从新到旧</option><option value="first">首次发现从新到旧</option></select><button id="exportSamples">导出 CSV ↓</button></div></div>
+<div id="adInsights"></div>
+<div class="table"><table><thead><tr><th>游戏 / 渠道</th><th id="tagHeader">创意标签</th><th>曝光估值</th><th>投放天数</th><th>时长</th><th>操作</th></tr></thead><tbody id="samples"></tbody></table></div>
+<div id="adEmpty" hidden><p>没有符合条件的素材。可以减少关键词，或重置当前平台的筛选。</p><button id="clearEmpty">重置筛选</button></div>
+<div class="line"><small id="adPage"></small><div class="actions"><button id="adPrev">上一页</button><button id="adNext">下一页</button></div></div>
+<p class="adSource">筛选地区后仍显示整条广告的曝光估值。平台口径不同，分开统计。曝光和投放天数不能推算转化。标签来自历史记录。<a href="https://github.com/729374463c-code/slg-material-crawler" target="_blank" rel="noopener">数据出处 ↗</a>　<a href="LICENSE-samples.txt">MIT 许可</a></p>
+</article>
 <article><div class="line"><h2>查找新广告</h2><a href="https://ads.tiktok.com/business/creativecenter/inspiration/topads/pc/en" target="_blank" rel="noopener">TikTok 热门广告 ↗</a></div>
 <form id="meta" class="line"><input id="brand" placeholder="游戏名称或广告文案关键词" aria-label="搜索 Meta 广告" required maxlength="100"><button class="primary">在 Meta 广告库搜索 ↗</button></form></article>
-<article><div class="line"><h2>历史投放样本</h2><div class="actions"><button id="exportSamples">导出筛选结果 ↓</button><a href="#report">查看报告 →</a></div><small>2026 年 8 月 · <span id="count"></span></small></div>
-<div class="line filters"><div class="switch" id="sources"></div><input type="search" id="filter" aria-label="查找产品或媒体" placeholder="查找产品或媒体"><select id="sort" aria-label="排序"><option value="3">曝光估值从高到低</option><option value="4">投放天数从高到低</option><option value="5">视频时长从短到长</option></select></div>
-<p>两平台的曝光估值口径不同，分开排序。详情页可能需要登录或订阅。</p><div class="table"><table><thead><tr><th>游戏</th><th>媒体</th><th>曝光估值</th><th>投放天数</th><th>时长</th><th>广告</th></tr></thead><tbody id="samples"></tbody></table></div>
-<p><a href="https://github.com/729374463c-code/slg-material-crawler" target="_blank" rel="noopener">数据出处 ↗</a>　<a href="LICENSE-samples.txt">MIT 许可</a></p></article></section>
+<dialog id="adDetail" aria-labelledby="adTitle"><div class="line"><small id="adNumber"></small><button id="adClose" aria-label="关闭详情" autofocus>关闭 ×</button></div>
+<h2 id="adTitle"></h2><div id="adFacts"></div>
+<div class="adPitch"><h3>分镜灵感</h3><p id="adPrompt"></p><small>按本作真实玩法改写。带入后可修改，点击生成才会替换分镜。</small></div>
+<div class="line"><div class="actions"><button id="prevDetail">上一条</button><button id="nextDetail">下一条</button></div><div class="actions"><button id="saveDetail"></button><button class="primary" id="useAd">带入分镜 →</button></div></div>
+</dialog></section>
 <section id="script" hidden><h1>脚本分镜</h1><p>按动机和渠道设计镜头。切换开头或重新生成会替换草稿，请先下载要保留的修改。</p>
 <div class="split reverse"><article><div class="line"><h2>创意设定</h2><a href="#guide" data-step="2">选创意手法 →</a></div><label>灵感主题<textarea rows="2" id="topic" maxlength="160"></textarea></label>
 <label>游戏名称<input id="game" placeholder="填写你的游戏名" maxlength="60"></label>
@@ -140,7 +163,7 @@
 <article><h2>测试计划</h2><textarea id="planText" rows="16" placeholder="填写左侧素材信息，生成可以修改的 A/B 测试计划。"></textarea>
 <div class="line"><button id="savePlan" disabled>下载计划 ↓</button><a href="#metrics">录入投放结果 →</a></div></article></div></section>
 <section class="workspace" hidden id="report"><article><div class="line"><h2>已选记录</h2><a href="#ads">从竞品调研添加 →</a></div>
-<p>来自 2026 年 8 月的历史样本。按广告详情链接排除重复记录，保留不同投放记录。可手工补充创意分析。</p>
+<p>来自 2026 年 8 月的历史样本。按广告详情链接排除重复记录，保留不同投放记录。点击游戏名查看平台原页，导出报告包含已有创意标签。</p>
 <div class="table"><table><thead><tr><th>产品</th><th>平台 / 媒体</th><th>曝光估值</th><th>天数</th><th>时长</th><th></th></tr></thead><tbody id="picked"></tbody></table></div>
 <div class="line"><button id="sampleReport">载入 3 条示例</button><small id="reportSize"></small></div></article>
 <article><div class="line"><h2>调研结论</h2><a href="#experience">拆解卖点假设 →</a></div><p id="reportStats"></p><textarea id="insights" rows="5" placeholder="记录目标玩家、前三秒钩子、实机操作和反馈。下一轮只验证一个变化，写下观察指标。"></textarea>
@@ -154,5 +177,5 @@
 <article><h2>事件时间线</h2><p>点击时间回看画面。更换视频前请先导出记录。</p><div id="events"></div><button id="exportTime" disabled>下载事件表 ↓</button></article></div></section>
 
 <footer>游戏广告策划台　/　输入内容和本地视频不上传。刷新页面前请下载需要保留的内容。</footer>
-</main><script src="hooks.js"></script><script src="app.js?v=4"></script><script src="guide.js?v=2"></script><script src="tools.js?v=4"></script><script src="recipes.js?v=1"></script><script src="practice.js?v=1"></script><script src="analysis.js?v=1"></script></body></html>
+</main><script src="hooks.js"></script><script src="app.js?v=5"></script><script src="guide.js?v=2"></script><script src="tools.js?v=5"></script><script src="ads.js"></script><script src="recipes.js?v=1"></script><script src="practice.js?v=1"></script><script src="analysis.js?v=1"></script></body></html>
 

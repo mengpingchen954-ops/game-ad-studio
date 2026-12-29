@@ -20,7 +20,7 @@ function route(){
 }
 window.onhashchange=route;route();
 async function read(file,id,cb){
- try{const r=await fetch(file+'.json');if(!r.ok)throw Error(r.status);cb(await r.json())}
+ try{const r=await fetch(file+'.json'+(file==='samples'?'?v=2':''));if(!r.ok)throw Error(r.status);cb(await r.json())}
  catch(e){console.error(e);$(id).textContent='数据暂时无法读取，请刷新页面重试。'}
 }
 read('feed','topics',feeds=>{
@@ -43,19 +43,6 @@ read('feed','topics',feeds=>{
  $('idea').oninput=show;
 });
 
-read('samples','samples',data=>{
- let source;const platforms=['ADXray','广大大'];
- function show(){
-  const q=$('filter').value.trim().toLowerCase(),k=+$('sort').value;
-  const rows=data.filter(r=>r[0]===source&&(r[1]+' '+r[2]).toLowerCase().includes(q)).sort((a,b)=>(k===5?1:-1)*(a[k]-b[k]));
-  $('exportSamples').disabled=!rows.length;
-  $('exportSamples').onclick=()=>downloadRows('竞品样本', [['平台','游戏','媒体','曝光估值（次）','投放天数','时长（秒）','详情'],...rows]);
-  $('count').textContent=rows.length+' 条记录';$('samples').replaceChildren();
-  rows.forEach(([,product,media,num,days,len,url])=>{const tr=el('tr');for(const text of [product,media,num.toLocaleString('zh-CN')+' 次',days+' 天',Math.round(len)+' 秒'])tr.append(el('td',text));
-  const td=el('td');td.append(link('平台详情 ↗',url));tr.append(td);const addCase=el('button','加入报告');addCase.onclick=()=>{collect([source,product,media,num,days,len,url]);addCase.textContent='已加入'};td.append(' ',addCase);$('samples').append(tr)})
- }
- switcher('sources',platforms,i=>{source=platforms[i];show()});$('filter').oninput=show;$('sort').onchange=show
-});
 $('meta').onsubmit=e=>{e.preventDefault();const q=$('brand').value.trim();if(q)window.open('https://www.facebook.com/ads/library/?active_status=active&ad_type=all&country=ALL&search_type=keyword_unordered&q='+encodeURIComponent(q),'_blank','noopener,noreferrer')};
 const genres={
  '休闲益智':['合并两件道具，搭桥通关','出口就在对岸，最后一步该怎么走？','一块木板还差半格，角色在断桥前急停','桥接通的一刻，角色冲过终点','用手指指示可交互的两件道具，保留一步试错'],

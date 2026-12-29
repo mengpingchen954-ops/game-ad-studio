@@ -2,7 +2,7 @@
 const catalog=[
  ['home','热点与调研','定时更新','从抖音、微博和 B 站热榜筛选话题，带入游戏分镜。','浏览热榜'],
  ['watch','热点与调研','导入分析','导入两期 Meta 广告数据，按广告 ID 找出新增记录。','对比竞品广告'],
- ['ads','热点与调研','历史样本','筛选 127 条历史记录，导出表格或加入调研报告。新数据需平台权限。','筛选样本'],
+ ['ads','热点与调研','历史样本','按渠道、地区和创意标签筛选历史样本，拆解玩法并带入分镜。','筛选样本'],
  ['video','视频分析','本机处理','提取 6 个关键画面，记录钩子、玩法和尾板。','拆解视频'],
  ['script','创意与复盘','模板生成','选择游戏品类和时长，生成三种开场的分镜初稿。','撰写脚本'],
  ['hooklab','创意与复盘','规则分析','粘贴中英文文案，批量识别提问、奖励和紧迫感等角度。','分析文案'],
@@ -168,6 +168,7 @@ const chosen=new Map();
 function collect(sample){chosen.set(sample[6],sample);renderReport()}
 function renderReport(){
  const list=$('picked');list.replaceChildren();
+ $('reportCount').textContent=chosen.size;
  const rows=[...chosen.values()];$('saveReport').disabled=!rows.length;
  $('reportSize').textContent=rows.length+' 条记录 · '+new Set(rows.map(r=>r[1])).size+' 款游戏';
  const stats=[];
@@ -182,10 +183,11 @@ function renderReport(){
   for(const text of [source+' / '+medium,num.toLocaleString()+' 次',days+' 天',len+' 秒'])tr.append(el('td',text));
   const cell=el('td');cell.append(action('移除',()=>{chosen.delete(url);renderReport()}));tr.append(cell);list.append(tr)
  }
+ $('report').dispatchEvent(new Event('selectionchange'))
 }
 renderReport();
 $('sampleReport').onclick=()=>read('samples','reportStats',data=>{[data[0],data[10],data.at(-1)].forEach(collect)});
-$('saveReport').onclick=()=>download('竞品调研报告.md',['# 游戏广告调研','2026 年 8 月历史样本。按广告链接去重。曝光为平台估值，不能推算收益。',$('reportStats').textContent,'## 分析',$('insights').value||'待补充',...(window.practice?.research()||[]),'## 记录',...[...chosen.values()].map(([s,n,m,x,d,l,u])=>'- ['+n+']('+u+') · '+s+' / '+m+' · 曝光估值 '+x+' 次 · '+d+' 天 · '+l+' 秒')].join('\n\n'));
+$('saveReport').onclick=()=>download('竞品调研报告.md',['# 游戏广告调研','2026 年 8 月历史样本。按广告链接去重。曝光为平台估值，不能推算收益。',$('reportStats').textContent,'## 分析',$('insights').value||'待补充',...(window.practice?.research()||[]),'## 记录',...[...chosen.values()].map(([s,n,m,x,d,l,u,info])=>'- ['+n+']('+u+') · '+s+' / '+m+' · 曝光估值 '+x+' 次 · '+d+' 天 · '+l+' 秒'+(info?'\n  '+[info.category,info.first+' 至 '+info.last,...Object.entries(info.tags).map(([k,v])=>k+'：'+v.join('、'))].join(' · '):''))].join('\n\n'));
 function attachLocal(file,video){
  if(video.src)URL.revokeObjectURL(video.src);
  video.src=URL.createObjectURL(file);video.load()

@@ -43,3 +43,11 @@
 - [镜头设计](https://mengpingchen954-ops.github.io/game-ad-studio/#design)与[获客与召回](https://mengpingchen954-ops.github.io/game-ad-studio/#growth)输出待核实的创意和计划。原文中的虚假玩法、诱导和视觉包装以偏离检查、真实玩法改写和素材授权核对呈现。本站不发送推送、不实际出价或向平台回传事件，行为分析不调用预测服务。
 - [投放诊断](https://mengpingchen954-ops.github.io/game-ad-studio/#diagnose)使用手填或从素材对比复制的同一批次数据。收入要同时填写广告和内购两项，已知为零可填 0。ROI 只扣录入的投放和制作费用。观察期收入不能外推为终身价值。
 - 回归测试需要 Node、Playwright 和 Chromium。运行 node test-methods.cjs 检查本地站点，命令后附上站点根地址可验证线上版本。使用 Edge 时将环境变量 BROWSER_CHANNEL 设为 msedge。
+
+## 竞品调研
+
+[进入素材列表](https://mengpingchen954-ops.github.io/game-ad-studio/#ads)。默认显示 2026 年 8 月广大大历史样本（5 款游戏、100 条广告），也可以切换到 ADXray 的 27 条记录。点击渠道名称可筛选，再点一次取消。主要渠道按筛选结果中覆盖的记录数显示前四名，一条多渠道记录可分别计入多个渠道。中位数按广告记录计算。CSV 覆盖筛选后的所有页。
+
+- 广大大样本从[原始数据文件](https://github.com/729374463c-code/slg-material-crawler/blob/153418e1109dbb5e9bc8c81b83d593b3485aeec2/src/data/sevenGameResearch.ts)按广告 ID 匹配，核对名称、渠道、曝光估值、天数和时长后补充品类、题材、地区、语言、首次和最后发现日期（UTC）及六类标签。标签只供参考。单个地区筛选仅表示记录覆盖该市场，曝光仍是整条记录的估值。ADXray 缺少相应信息时隐藏这些筛选项。
+- 点击「拆解」可查看原平台链接和标签。分镜灵感由本地规则生成，带入时仅更新灵感主题，已有分镜需主动重新生成才会改变。报告可导出含标签的 Markdown。选择和编辑内容只在当前页面保留。
+- 没有接入实时广告数据。广告视频、缩略图、原始文案和登录信息均不随站点发布。
