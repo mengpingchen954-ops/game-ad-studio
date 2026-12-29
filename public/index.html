@@ -1,13 +1,33 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>灵感雷达 · 游戏广告策划台</title>
-<meta name="referrer" content="no-referrer"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="tools.css?v=5"><link rel="stylesheet" href="ads.css"><link rel="stylesheet" href="guide.css?v=3"><link rel="stylesheet" href="practice.css?v=1"><link rel="icon" href="mark.svg"></head>
+<meta name="referrer" content="no-referrer"><link rel="stylesheet" href="style.css?v=studio1"><link rel="stylesheet" href="tools.css?v=studio1"><link rel="stylesheet" href="ads.css?v=studio1"><link rel="stylesheet" href="guide.css?v=studio1"><link rel="stylesheet" href="practice.css?v=studio1"><link rel="icon" href="mark.svg?v=studio1"></head>
 <body>
-<header><div class="wrap"><a class="logo" href="#home"><img src="mark.svg" width="36" height="36">游戏广告策划台</a><nav>
-<a href="#home">灵感雷达</a><a href="#guide">创意指南</a><a href="#methods">方法库</a><a href="#ads">竞品调研</a><a href="#script">脚本分镜</a><a href="#video">视频拆解</a><a href="#metrics">投放复盘</a><a href="#library">工具库</a>
-</nav></div></header>
+<dialog class="sidebar" id="sidebar" aria-label="页面导航" open>
+  <div class="brand"><a href="#home"><span class="brand-mark">策</span><span><strong>游戏广告策划台</strong><small>创意策划与买量实践</small></span></a><button id="closeMenu" aria-label="关闭导航"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+  <nav class="main-nav" aria-label="主导航">
+    <a href="#home"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>灵感雷达</a>
+    <a href="#guide"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 14h6v6h-6zM14 7h3v7M7 14v3h7"/></svg>创意指南</a>
+    <a href="#methods"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 8 9-5 9 5-9 5-9-5Zm0 5 9 5 9-5M3 18l9 5 9-5"/></svg>方法库</a>
+    <a href="#ads"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>竞品调研</a>
+    <a href="#script"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4h12M4 9h16M6 14h12M8 19h8"/></svg>脚本分镜</a>
+    <a href="#video"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 9h18M8 5l3 4M14 5l3 4m-7 3 4 2-4 2z"/></svg>视频拆解</a>
+    <a href="#metrics"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4v16h16M8 15l4-5 4 2 4-7"/></svg>投放复盘</a>
+    <a href="#library"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16v12H4zM9 8V5h6v3M4 13h16m-9-1v3h2v-3"/></svg>工具库</a>
+  </nav>
+  <div class="sidebar-categories">
+    <div class="sidebar-label">按策划方向阅读 <span>6 类</span></div>
+    <a class="category-nav-button" href="#methods" style="--cat:#50d3ad"><i></i><span>逐篇查看方法<small>六篇实战方法索引</small></span></a>
+    <a class="category-nav-button" href="#experience" style="--cat:#709fff"><i></i><span>新常峰与包装<small>体验提炼 · 玩法偏离程度</small></span></a>
+    <a class="category-nav-button" href="#audience" style="--cat:#aa8bf7"><i></i><span>12 项动机评分<small>玩家动机 · 竞品对照</small></span></a>
+    <a class="category-nav-button" href="#design" style="--cat:#f3b565"><i></i><span>四大调与剧情<small>元素 · 色彩 · 构图 · 文案</small></span></a>
+    <a class="category-nav-button" href="#growth" style="--cat:#ed8567"><i></i><span>获客与召回<small>目标人群 · 排除人群</small></span></a>
+    <a class="category-nav-button" href="#diagnose" style="--cat:#47c5dd"><i></i><span>漏斗诊断<small>投放指标 · 分段转化</small></span></a>
+  </div>
+</dialog>
 <main class="wrap">
+<div class="mobile-bar"><button id="openMenu" aria-label="打开导航" aria-haspopup="dialog" aria-controls="sidebar"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><strong>游戏广告策划台</strong></div>
 <section id="home">
-<div class="hero"><div><div class="eyebrow"><i></i> TREND RADAR</div><h1>今天，从哪个热点开始？</h1><p>从热榜选题，或从玩家的动机出发，写一条游戏广告。</p><a class="methodEntry" href="#ads">广大大历史素材　100 条 →</a>　<a class="methodEntry" href="#methods">六篇实战方法库　<span id="entryCount"></span> ↗</a></div><img src="radar.svg" alt=""></div>
+<div class="hero"><div class="hero-copy"><div class="eyebrow"><i></i> TREND RADAR</div><h1>今天，<br>从哪个热点开始？</h1><p>从热榜选题，或从玩家的动机出发，写一条游戏广告。</p><div class="hero-actions"><a class="methodEntry" href="#ads">广大大历史素材　100 条 →</a><a class="methodEntry" href="#methods">六篇实战方法库　<span id="entryCount"></span> ↗</a></div></div><div class="hero-media"><img src="hero.jpg" alt=""></div></div>
 <div class="split">
 <article><div class="line"><h2>平台热榜</h2><small id="stamp"></small></div>
 <div class="line filters"><div class="switch" id="platforms"></div><input id="keyword" type="search" placeholder="搜索当前热榜" aria-label="搜索当前热榜"></div>
@@ -27,23 +47,7 @@
 <section id="methods" hidden></section>
 <section id="guide" hidden>
 <h1>创意指南</h1><p>先选一个真实玩法，再想清楚广告给谁看、前三秒拍什么。把人群和素材一起写进分镜，方便投放后对照。</p>
-<div class="deepLinks"><a href="#methods">逐篇查看方法 →</a><a href="#experience">新常峰与包装</a><a href="#audience">12 项动机评分</a><a href="#design">四大调与剧情</a><a href="#growth">获客与召回</a><a href="#diagnose">漏斗诊断</a></div>
-<div class="split">
-<div>
-<details class="platforms">
-<summary>DMP 选人群，CMP 管素材，DSP 买广告位</summary>
-<p>以一条 15 秒的搭桥广告为例，目标是让更多新玩家安装游戏。</p>
-<dl>
-<dt>DMP · 数据管理平台<small>Data Management Platform</small></dt>
-<dd>用合规取得的行为数据和兴趣标签划分人群。选出对合成解谜感兴趣的人，排除已安装玩家。平台支持时，也可用高留存玩家作种子，另建相似人群。</dd>
-<dt>CMP · 创意管理平台<small>Creative Management Platform</small></dt>
-<dd>给录屏、文案和成片打标签，按模板制作多个版本。A 版先问「还差半格，怎么过桥？」B 版先放过桥画面。前三秒过后，两版共用同一段实机和结尾。</dd>
-<dt>DSP · 需求方平台<small>Demand-Side Platform</small></dt>
-<dd>设置预算、版位和出价，购买广告展示机会。用平台的实验工具把同一目标人群随机分成两组，分别投放 A、B 版，按素材编号匹配安装和留存数据。</dd>
-</dl>
-<p>在隐私设置里，CMP 也可指用户同意管理平台（Consent Management Platform），负责记录和管理用户的授权选择。</p>
-<small>可用标签、相似人群和实验功能以投放平台为准。这里只做策划，不创建人群包，不上传素材，也不购买广告。</small>
-</details>
+<div class="guide-board">
 <article id="workbook">
 <button id="jumpPreview">查看当前创意预览 ↓</button>
 <div class="stages" id="stages" role="group" aria-label="策划步骤"></div>
@@ -105,8 +109,6 @@
 </div>
 <div class="line" id="stepBar"><small></small><button id="nextStep"></button></div>
 </article>
-<article id="reading"><details><summary>参考文章与应用说明 · 6 篇</summary><p>以下是本站整理的实践建议。例句为演示，渠道表现和案例数据需要用自己的投放结果验证。</p><div id="sourcesList"></div></details></article>
-</div>
 <aside class="preview" tabindex="-1"><article>
 <div class="slate"><div class="eyebrow">STORYBOARD</div><h2>创意预览</h2></div>
 <div id="previewText" aria-live="polite"></div>
@@ -114,7 +116,23 @@
 <button id="useGuide" class="primary full">生成分镜草稿　→</button>
 <small>生成时将替换现有草稿。</small>
 </article></aside>
-</div></section>
+</div>
+<details class="platforms">
+<summary>DMP 选人群，CMP 管素材，DSP 买广告位</summary>
+<p>以一条 15 秒的搭桥广告为例，目标是让更多新玩家安装游戏。</p>
+<dl>
+<dt>DMP · 数据管理平台<small>Data Management Platform</small></dt>
+<dd>用合规取得的行为数据和兴趣标签划分人群。选出对合成解谜感兴趣的人，排除已安装玩家。平台支持时，也可用高留存玩家作种子，另建相似人群。</dd>
+<dt>CMP · 创意管理平台<small>Creative Management Platform</small></dt>
+<dd>给录屏、文案和成片打标签，按模板制作多个版本。A 版先问「还差半格，怎么过桥？」B 版先放过桥画面。前三秒过后，两版共用同一段实机和结尾。</dd>
+<dt>DSP · 需求方平台<small>Demand-Side Platform</small></dt>
+<dd>设置预算、版位和出价，购买广告展示机会。用平台的实验工具把同一目标人群随机分成两组，分别投放 A、B 版，按素材编号匹配安装和留存数据。</dd>
+</dl>
+<p>在隐私设置里，CMP 也可指用户同意管理平台（Consent Management Platform），负责记录和管理用户的授权选择。</p>
+<small>可用标签、相似人群和实验功能以投放平台为准。这里只做策划，不创建人群包，不上传素材，也不购买广告。</small>
+</details>
+<article id="reading"><details><summary>参考文章与应用说明 · 6 篇</summary><p>以下是本站整理的实践建议。例句为演示，渠道表现和案例数据需要用自己的投放结果验证。</p><div id="sourcesList"></div></details></article>
+</section>
 <section id="ads" hidden>
 <div class="line adHeading"><h1>竞品调研</h1><div class="actions"><a href="#audience">对照竞品动机</a><a href="https://guangdada.net/modules/creative/display-ads" target="_blank" rel="noopener">广大大素材库 ↗</a><a class="launch" href="#report">调研报告 · <span id="reportCount">0</span> →</a></div></div>
 <article class="adFilters">
@@ -208,5 +226,5 @@
 <article><h2>事件时间线</h2><p>点击时间回看画面。更换视频前请先导出记录。</p><div id="events"></div><button id="exportTime" disabled>下载事件表 ↓</button></article></div></section>
 
 <footer>游戏广告策划台　/　输入内容和本地视频不上传。刷新页面前请下载需要保留的内容。</footer>
-</main><script src="hooks.js"></script><script src="app.js?v=5"></script><script src="guide.js?v=3"></script><script src="tools.js?v=5"></script><script src="ads.js"></script><script src="recipes.js?v=1"></script><script src="practice.js?v=2"></script><script src="analysis.js?v=1"></script></body></html>
+</main><script src="hooks.js"></script><script src="app.js?v=studio1"></script><script src="guide.js?v=3"></script><script src="tools.js?v=5"></script><script src="ads.js"></script><script src="recipes.js?v=1"></script><script src="practice.js?v=2"></script><script src="analysis.js?v=1"></script></body></html>
 

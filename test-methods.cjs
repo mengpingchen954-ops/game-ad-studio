@@ -144,5 +144,18 @@ const server=http.createServer((request,response)=>{
   assert.equal(parseInt(await text('count')),100);
   assert.deepEqual(errors,[]);
   console.log('Ads: filters, exports, report, paging, storyboard and ADXray passed');
+  await page.goto(url+'#guide');
+  await page.reload();
+  await page.waitForSelector('#types button');
+  assert(await page.evaluate(()=>$('openMenu').getBoundingClientRect().top>=0));
+  await page.click('#openMenu');
+  await page.click('.category-nav-button[href="#audience"]');
+  await page.waitForSelector('#pane-audience');
+  assert(!await page.isVisible('#sidebar'));
+  await page.click('#openMenu');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('#sidebar',{state:'hidden'});
+  assert.deepEqual(errors,[]);
+  console.log('Mobile deep link and sidebar navigation passed');
  }finally{await browser.close();server.close()}
 })().catch(e=>{console.error(e);process.exitCode=1})

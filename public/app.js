@@ -10,12 +10,30 @@ function switcher(id,labels,cb){
  labels.forEach((label,i)=>{const b=el('button',label);b.onclick=()=>{[...root.children].forEach(t=>{t.classList.toggle('active',t===b);t.setAttribute('aria-pressed',t===b)});cb(i)};root.append(b)});
  root.firstChild.click()
 }
+const sidebar=$('sidebar'), narrow=matchMedia('(max-width:760px)');
+if(narrow.matches)sidebar.close();
+narrow.addEventListener('change',()=>{
+ sidebar.close();
+ if(!narrow.matches)sidebar.show()
+});
+$('openMenu').onclick=()=>sidebar.showModal();
+$('closeMenu').onclick=()=>sidebar.close();
+sidebar.onclick=e=>{
+ if(narrow.matches&&(e.target.closest('a')||e.clientX>sidebar.getBoundingClientRect().right))sidebar.close()
+};
 function route(){
  const hash=location.hash.slice(1);
  const target=['experience','audience','design','growth','diagnose'].includes(hash)?$('methods'):$(hash);
  const tab=target?.matches('main > section')?target:$('home');
  document.querySelectorAll('section').forEach(s=>s.hidden=s!==tab);
- document.querySelectorAll('nav a').forEach(a=>{a.classList.toggle('active',a.hash==='#'+(tab.classList.contains('workspace')?'library':tab.id));if(a.classList.contains('active')){document.title=a.textContent+' · 游戏广告策划台';a.parentElement.scrollLeft=a.offsetLeft-a.parentElement.offsetLeft-14}});
+ const current=tab.classList.contains('workspace')?'library':tab.id;
+ sidebar.querySelectorAll('nav a,.category-nav-button').forEach(a=>{
+  const active=a.hash==='#'+(a.closest('nav')?current:hash);
+  a.classList.toggle('active',active);
+  if(active)a.setAttribute('aria-current','page');
+  else a.removeAttribute('aria-current')
+ });
+ document.title=sidebar.querySelector('nav .active').textContent+' · 游戏广告策划台';
  document.querySelectorAll('video').forEach(video=>{if(!tab.contains(video))video.pause()});window.scrollTo(0,0)
 }
 window.onhashchange=route;route();
